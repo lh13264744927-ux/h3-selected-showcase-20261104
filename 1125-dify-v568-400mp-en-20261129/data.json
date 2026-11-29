@@ -1,6 +1,6 @@
 {
   "total": 100,
-  "completed": 6,
+  "completed": 11,
   "clips": [
     {
       "id": "T001",
@@ -15,6 +15,41 @@
       "sha256": "cd52b939f633ed8cdbf64335bd19342276809a9e4879c1347cd87ee597c4a04c",
       "bytes": 14591032,
       "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T002.mp4"
+    },
+    {
+      "id": "T003",
+      "filename": "T003.mp4",
+      "sha256": "8e42771276b2be924786686000f13030ca3048609f8bad37c89ae77eabacb395",
+      "bytes": 9473071,
+      "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T003.mp4"
+    },
+    {
+      "id": "T004",
+      "filename": "T004.mp4",
+      "sha256": "394fa019d900a8015d7f41da65000df8b28bde22e5014d218d219c0fc2aa4234",
+      "bytes": 8121339,
+      "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T004.mp4"
+    },
+    {
+      "id": "T005",
+      "filename": "T005.mp4",
+      "sha256": "94aabd57bb59b4c151f51eb0f7054cb797b65d5079b48554b7b75356b1acf9e2",
+      "bytes": 17927853,
+      "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T005.mp4"
+    },
+    {
+      "id": "T006",
+      "filename": "T006.mp4",
+      "sha256": "14388aa52e9a57140eb61ebb854f2502bfd459971406682c6ca8b1441ce7edad",
+      "bytes": 4424055,
+      "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T006.mp4"
+    },
+    {
+      "id": "T007",
+      "filename": "T007.mp4",
+      "sha256": "09249c60018e61fa8e11f5d88c9b4145609ee6b7b37c0be378d5492301a88050",
+      "bytes": 8503653,
+      "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T007.mp4"
     },
     {
       "id": "T037",
