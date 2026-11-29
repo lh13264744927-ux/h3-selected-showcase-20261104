@@ -1,0 +1,13 @@
+{
+  "total": 100,
+  "completed": 1,
+  "clips": [
+    {
+      "id": "T002",
+      "filename": "T002.mp4",
+      "sha256": "35d5e2d11bc320841e9bd8ebf26e9110b4f1016f6e15241e123114466dc0d8e6",
+      "bytes": 12063629,
+      "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-450mp-20261129/T002.mp4"
+    }
+  ]
+}
