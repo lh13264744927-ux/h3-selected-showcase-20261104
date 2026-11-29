@@ -1,6 +1,6 @@
 {
   "total": 100,
-  "completed": 96,
+  "completed": 100,
   "clips": [
     {
       "id": "T001",
@@ -1143,6 +1143,30 @@
       "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T095.mp4"
     },
     {
+      "id": "T096",
+      "filename": "T096.mp4",
+      "sha256": "46bf7f9b4738868399236434ec3221f31bbfcc6d86c66d5b58ed11f355430bd0",
+      "bytes": 3997509,
+      "pixel_budget": 3000000,
+      "size": [
+        1732,
+        1732
+      ],
+      "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T096.mp4"
+    },
+    {
+      "id": "T097",
+      "filename": "T097.mp4",
+      "sha256": "da16cf4735398dd09382eb1548aa3587de14afdbce0b8d7ff7087495dbb2870e",
+      "bytes": 13740501,
+      "pixel_budget": 3000000,
+      "size": [
+        1732,
+        1732
+      ],
+      "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T097.mp4"
+    },
+    {
       "id": "T098",
       "filename": "T098.mp4",
       "sha256": "3304127676cc6bd9d9f6ea6f33ea5ce075566efab5b33a256bead33fdf23fd08",
@@ -1153,6 +1177,30 @@
         1732
       ],
       "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T098.mp4"
+    },
+    {
+      "id": "T099",
+      "filename": "T099.mp4",
+      "sha256": "45745a56565966b35e4368f6a9676732a743fbe85b0593c2b30325a5a0acaad3",
+      "bytes": 4417397,
+      "pixel_budget": 4000000,
+      "size": [
+        2308,
+        1732
+      ],
+      "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T099.mp4"
+    },
+    {
+      "id": "T100",
+      "filename": "T100.mp4",
+      "sha256": "dde1283776a5088d0e5217005304f7ca0251a5c1efccacca6c54e2a18521e10d",
+      "bytes": 5866264,
+      "pixel_budget": 3000000,
+      "size": [
+        1500,
+        1998
+      ],
+      "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T100.mp4"
     }
   ]
 }
