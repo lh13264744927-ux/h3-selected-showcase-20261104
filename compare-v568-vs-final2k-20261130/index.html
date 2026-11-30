@@ -90,7 +90,7 @@ h1{font-size:27px;line-height:1.2;letter-spacing:-.045em;margin:0}.intro{color:v
  const boxes=keys.map(k=>$("box"+k)), surfaces=keys.map(k=>$("zoomSurface"+k));
  const selections=keys.map(k=>$("selection"+k)), canvasEmpty=keys.map(k=>$("zoomEmpty"+k));
  const videoEmpty=keys.map(k=>$("videoEmpty"+k)), loadLabels=keys.map(k=>$("load"+k));
- const state={item:null,available:[false,false,false],centers:keys.map(()=>({x:.5,y:.5})),zoom:3,playing:false,master:0,duration:124/24,seeking:false,switching:false,seekSerial:0,paintKeys:["","",""],drag:null};
+ const state={item:null,available:[false,false,false],centers:keys.map(()=>({x:.5,y:.5})),zoom:3,playing:false,master:0,duration:124/24,seeking:false,switching:false,seekSerial:0,paintKeys:["","",""],drag:null,internalSeekUntil:[0,0,0],lastSyncAt:[0,0,0],loops:0};
  const contexts=canvases.map(c=>c.getContext("2d",{alpha:false}));
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const clock=s=>{s=Math.max(0,Number(s)||0);return String(Math.floor(s/60)).padStart(2,"0")+":"+String((s%60).toFixed(2)).padStart(5,"0");};
@@ -115,7 +115,7 @@ h1{font-size:27px;line-height:1.2;letter-spacing:-.045em;margin:0}.intro{color:v
   state.playing=true;updatePlay();
   const targets=$("syncPlayback").checked?active():active();
   const time=m.currentTime;
-  if($("syncPlayback").checked)for(const {v}of targets)if(v!==m&&v.readyState>=1&&Math.abs(v.currentTime-time)>.035)v.currentTime=time;
+  if($("syncPlayback").checked)for(const {v,i}of targets)if(v!==m&&v.readyState>=1&&Math.abs(v.currentTime-time)>.035){state.internalSeekUntil[i]=performance.now()+1500;v.currentTime=time;}
   const results=await Promise.allSettled(targets.map(({v})=>v.play()));
   if(results.every(r=>r.status==="rejected")){state.playing=false;updatePlay();for(const {i}of targets)loadLabels[i].textContent="请点击视频播放，或重新加载原片";}
  }
@@ -123,7 +123,7 @@ h1{font-size:27px;line-height:1.2;letter-spacing:-.045em;margin:0}.intro{color:v
   const end=Math.max(0,Math.min(state.duration,124/24)-1/24);
   time=clamp(time,0,end);
   state.seeking=true;const serial=++state.seekSerial;
-  for(const {v,i}of active())if(i!==origin&&v.readyState>=1&&Math.abs(v.currentTime-time)>.012){try{v.currentTime=time;}catch(_){}}
+  for(const {v,i}of active())if(i!==origin&&v.readyState>=1&&Math.abs(v.currentTime-time)>.012){try{state.internalSeekUntil[i]=performance.now()+1500;v.currentTime=time;}catch(_){}}
   $("timeline").value=time;updateTime(time);state.paintKeys=["","",""];
   setTimeout(()=>{if(serial===state.seekSerial)state.seeking=false;},300);
  }
@@ -179,11 +179,16 @@ h1{font-size:27px;line-height:1.2;letter-spacing:-.045em;margin:0}.intro{color:v
   if(m&&state.available[state.master]){
    const end=Math.min(state.duration,124/24);
    if(state.playing&&!state.seeking&&m.currentTime>=end-.018){
-    if($("loopPlayback").checked){seekTo(0);for(const {v}of active())v.play().catch(()=>{});}
+    if($("loopPlayback").checked){state.loops++;seekTo(0);for(const {v}of active())v.play().catch(()=>{});}
     else{pauseAll();seekTo(end-1/24);}
    }
    if(state.playing&&$("syncPlayback").checked&&!state.seeking&&!m.paused&&!m.seeking){
-    for(const {v,i}of active())if(i!==state.master&&v.readyState>=2&&!v.seeking&&Math.abs(v.currentTime-m.currentTime)>.14){try{v.currentTime=m.currentTime;}catch(_){}}
+    const base=Number($("speed").value),now=performance.now();
+    for(const {v,i}of active())if(i!==state.master&&v.readyState>=2&&!v.seeking){
+     const drift=m.currentTime-v.currentTime;
+     if(Math.abs(drift)>.45&&now-state.lastSyncAt[i]>1500){try{state.lastSyncAt[i]=now;state.internalSeekUntil[i]=now+1500;v.currentTime=m.currentTime;}catch(_){}}
+     else v.playbackRate=base*clamp(1+drift*.16,.94,1.06);
+    }
    }
    if(document.activeElement!==$("timeline"))$("timeline").value=m.currentTime;
    updateTime(m.currentTime);
@@ -193,7 +198,7 @@ h1{font-size:27px;line-height:1.2;letter-spacing:-.045em;margin:0}.intro{color:v
  }
  function selectCase(id){
   const item=data.items.find(r=>r.id===id);if(!item)return;
-  state.switching=true;pauseAll();state.item=item;state.master=0;state.duration=124/24;state.seeking=false;state.seekSerial++;
+  state.switching=true;pauseAll();state.item=item;state.master=0;state.duration=124/24;state.seeking=false;state.seekSerial++;state.loops=0;
   state.centers=keys.map(()=>({x:.5,y:.5}));state.paintKeys=["","",""];
   state.available=[!!item.newer,!!item.older,!!item.api];
   $("apiZoomPanel").hidden=$("apiVideoPanel").hidden=!item.api;
@@ -209,7 +214,7 @@ h1{font-size:27px;line-height:1.2;letter-spacing:-.045em;margin:0}.intro{color:v
    loadLabels[i].classList.remove("error");
    $("open"+postfix).hidden=!side;$("retry"+postfix).hidden=!side;
    if(side){
-    $("open"+postfix).href=side.url;v.src=side.url;v.muted=true;v.playbackRate=Number($("speed").value);v.load();
+    $("open"+postfix).href=side.url;v.preload="auto";v.src=side.url;v.muted=true;v.playbackRate=Number($("speed").value);v.load();
     const preset=i===0?(side.pixel_budget===3000000?"300万测试档":"400万出图档"):i===1?"原2K成片":(side.image_role==="first_frame"?"首帧模式":"参考图模式");
     $("label"+postfix).textContent=side.label+" · "+preset;
     loadLabels[i].textContent="正在加载 "+side.id+" 原片";
@@ -243,17 +248,17 @@ h1{font-size:27px;line-height:1.2;letter-spacing:-.045em;margin:0}.intro{color:v
   v.addEventListener("seeked",()=>{state.paintKeys[i]="";draw(i);});
   v.addEventListener("play",()=>{
    if(state.switching)return;
-   state.master=i;
    if(!state.playing){
+    state.master=i;
     state.playing=true;updatePlay();
     if($("syncPlayback").checked){seekTo(v.currentTime,i);for(const {v:other,j}of active())if(other!==v)other.play().catch(()=>{});}
    }
   });
   v.addEventListener("pause",()=>{if(state.playing&&!state.switching&&!state.seeking&&!v.ended&&$("syncPlayback").checked)pauseAll();});
-  v.addEventListener("seeking",()=>{if(!state.switching&&!state.seeking&&$("syncPlayback").checked){state.master=i;seekTo(v.currentTime,i);}});
+  v.addEventListener("seeking",()=>{if(performance.now()<state.internalSeekUntil[i])return;if(!state.switching&&!state.seeking&&$("syncPlayback").checked){state.master=i;seekTo(v.currentTime,i);}});
   v.addEventListener("ended",()=>{
    if(state.switching)return;
-   if($("loopPlayback").checked&&$("syncPlayback").checked){seekTo(0);startPlayback(i);}
+   if($("loopPlayback").checked&&$("syncPlayback").checked&&i===state.master){state.loops++;seekTo(0);startPlayback(i);}
    else if($("syncPlayback").checked)pauseAll();
   });
   v.addEventListener("error",()=>{
@@ -312,7 +317,7 @@ h1{font-size:27px;line-height:1.2;letter-spacing:-.045em;margin:0}.intro{color:v
  updateSelect();selectCase(data.items.some(r=>r.id===initial)?initial:data.default_case);
  requestAnimationFrame(tick);
  // Expose only harmless state for reproducible page checks, without additional media elements.
- window.comparisonDebug=()=>({id:state.item?.id,available:[...state.available],zoom:state.zoom,centers:state.centers.map(c=>({...c})),times:videos.map(v=>v.currentTime),sources:videos.map(v=>v.getAttribute("src")),ready:videos.map(v=>v.readyState),playing:state.playing,master:state.master,seeking:state.seeking,canvasSizes:canvases.map(c=>[c.width,c.height]),sameSourceVerified:state.item?.source_verified});
+ window.comparisonDebug=()=>({id:state.item?.id,available:[...state.available],zoom:state.zoom,centers:state.centers.map(c=>({...c})),times:videos.map(v=>v.currentTime),sources:videos.map(v=>v.getAttribute("src")),ready:videos.map(v=>v.readyState),playing:state.playing,master:state.master,seeking:state.seeking,loops:state.loops,canvasSizes:canvases.map(c=>[c.width,c.height]),sameSourceVerified:state.item?.source_verified});
 })();
 </script>
 </body>
