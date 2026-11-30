@@ -1,0 +1,2583 @@
+{
+  "default_case": "T074",
+  "source_pages": {
+    "newer": "https://lh13264744927-ux.github.io/h3-selected-showcase-20261104/1125-dify-v568-400mp-en-20261129/",
+    "older": "https://lh13264744927-ux.github.io/h3-selected-showcase-20261104/final2k-full100-20261114/"
+  },
+  "counts": {
+    "total": 90,
+    "paired": 90,
+    "newer_only": 0,
+    "api": 4
+  },
+  "items": [
+    {
+      "id": "T001",
+      "room": "客餐厅",
+      "number": 1,
+      "source_sha256": "751132c1e4ca17ded72c3072100c2a9aaa8192690f9c148690271a622a099e93",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T001",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T001.mp4",
+        "width": 2450,
+        "height": 1632,
+        "bytes": 13664541,
+        "sha256": "964e28ae020b07128501440dd94d40938c6e3e6ce669b86987ba6302c7263344",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T001",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T001_2K.mp4",
+        "width": 2560,
+        "height": 1696,
+        "duration": 5.166666666666667,
+        "bytes": 10504875,
+        "sha256": "84ed870a2db6d36991b893930d32988e5a87bac1f26f47232342d3b63fa5e4ef",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T002",
+      "room": "客餐厅",
+      "number": 2,
+      "source_sha256": "dcf07801618d0a7e50ce4fd689e4169da04cf7376dd4c93dbd8c7d42478c5a20",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T002",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T002.mp4",
+        "width": 2448,
+        "height": 1632,
+        "bytes": 14591032,
+        "sha256": "cd52b939f633ed8cdbf64335bd19342276809a9e4879c1347cd87ee597c4a04c",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T002",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T002_2K.mp4",
+        "width": 2560,
+        "height": 1696,
+        "duration": 5.166666666666667,
+        "bytes": 11717895,
+        "sha256": "0c9479627a40d6d65d5af1110edf8948364d80cd4ef072a2a396e7d47c927a2c",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T003",
+      "room": "客餐厅",
+      "number": 3,
+      "source_sha256": "57b91e8cf68cffc87a91310f2542b9a2f0e87c9927d9a682fac0c9679aa8c9ea",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T003",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T003.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 9473071,
+        "sha256": "8e42771276b2be924786686000f13030ca3048609f8bad37c89ae77eabacb395",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T003",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T003_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 13431059,
+        "sha256": "d9f2437676d13e41dc0f45e214294c1c67ecaac15383f40ce318174bd9e1faad",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T005",
+      "room": "客餐厅",
+      "number": 5,
+      "source_sha256": "f906659f2ac3e184285204c07d13f8cd52c6fe566748e469a2b17875bebc6d87",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T005",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T005.mp4",
+        "width": 2496,
+        "height": 1260,
+        "bytes": 17927853,
+        "sha256": "94aabd57bb59b4c151f51eb0f7054cb797b65d5079b48554b7b75356b1acf9e2",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T005",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T005_2K.mp4",
+        "width": 2560,
+        "height": 1280,
+        "duration": 5.166666666666667,
+        "bytes": 14375694,
+        "sha256": "a25a078a4057f94807b42ef6a25080c53d35b14ca8fb7c042cd964294262d830",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T006",
+      "room": "客餐厅",
+      "number": 6,
+      "source_sha256": "40687f21b1b5fa8cc633e8bd14c4f994c8ee7410457d7cdbfbd4a0aa87f45bf5",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T006",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T006.mp4",
+        "width": 2496,
+        "height": 1278,
+        "bytes": 4424055,
+        "sha256": "14388aa52e9a57140eb61ebb854f2502bfd459971406682c6ca8b1441ce7edad",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T006",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T006_2K.mp4",
+        "width": 2560,
+        "height": 1312,
+        "duration": 5.166666666666667,
+        "bytes": 4936082,
+        "sha256": "9abbad2a345e649620021ba63ca1d519f55462101a1ad4884cf9561c0f632280",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T007",
+      "room": "客餐厅",
+      "number": 7,
+      "source_sha256": "0e640d12682e5da745cdef53199e981fd9074965016d885a0de4d4d9b11440e2",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T007",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T007.mp4",
+        "width": 2496,
+        "height": 1278,
+        "bytes": 8503653,
+        "sha256": "09249c60018e61fa8e11f5d88c9b4145609ee6b7b37c0be378d5492301a88050",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T007",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T007_2K.mp4",
+        "width": 2560,
+        "height": 1312,
+        "duration": 5.166666666666667,
+        "bytes": 10584638,
+        "sha256": "e40a62d6f67e418ba18eaae95a69dfa04e72cc57473013bc2d91518fe00a76d9",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T008",
+      "room": "客餐厅",
+      "number": 8,
+      "source_sha256": "a853f4e50f9c74757618c5923dd71f072c118d49c14c8ae6c354f836182ce619",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T008",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T008.mp4",
+        "width": 2496,
+        "height": 1316,
+        "bytes": 9134360,
+        "sha256": "ea0c958a4faa05e1250b8f2394cc1072418ec4b3c2501b1c47a70ae6ced099ac",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T008",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T008_2K.mp4",
+        "width": 2560,
+        "height": 1344,
+        "duration": 5.166666666666667,
+        "bytes": 5874698,
+        "sha256": "7a94d5cc6145e6540f579b9fb8f5896cd27dc222a637b4ead0ff1745c0e91a3c",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T009",
+      "room": "客餐厅",
+      "number": 9,
+      "source_sha256": "1f76bedfee1544045fc2b6c539daa88c0e5508aaedcdd22538fae338e350665a",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T009",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T009.mp4",
+        "width": 2496,
+        "height": 1238,
+        "bytes": 9497662,
+        "sha256": "09fdc800e70e200123837bbf04eac575d1f017e332004a7f49ba39fae08f81fe",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T009",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T009_2K.mp4",
+        "width": 2560,
+        "height": 1248,
+        "duration": 5.166666666666667,
+        "bytes": 7981510,
+        "sha256": "5754935997e3f8b0689276edac2f4bd42c11aca579502acf73fead5384951ab3",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T010",
+      "room": "客餐厅",
+      "number": 10,
+      "source_sha256": "1a6f33402f4c18f3538b715f2b59c8179565821d705804e1b190d56d0d80e4da",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T010",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T010.mp4",
+        "width": 2496,
+        "height": 1246,
+        "bytes": 5528212,
+        "sha256": "66a5903886619102429b6f681d1992c838f8f75d4fe759456289e3be563136b8",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T010",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T010_2K.mp4",
+        "width": 2560,
+        "height": 1248,
+        "duration": 5.166666666666667,
+        "bytes": 6655397,
+        "sha256": "f3d4fbaaab586ae29deb91122de6d44a2b83cfa9d30dd6abd0a148486f363143",
+        "label": "旧批次 · 11月14日"
+      },
+      "api": {
+        "id": "T010",
+        "label": "H3 API",
+        "width": 2720,
+        "height": 1344,
+        "duration": 5.166666666666667,
+        "sha256": "16b58d8581282ccafb6dd9c9fec547e1085e829123d21994e9d374a67dfb45ce",
+        "bytes": 4057560,
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/comparison-api-originals-20261130/T010_API.mp4",
+        "seconds": 224.113,
+        "image_role": "first_frame"
+      }
+    },
+    {
+      "id": "T011",
+      "room": "客餐厅",
+      "number": 11,
+      "source_sha256": "e2af5a042e95b878ca310ec8767298e9bf93e5f286b9b6d474f523c9ae5082a6",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T011",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T011.mp4",
+        "width": 2496,
+        "height": 1238,
+        "bytes": 4845447,
+        "sha256": "6c15f5f6ec830771051e67fd2e4e30f3c3fb65503c117b2d6d0723befabbd216",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T011",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T011_2K.mp4",
+        "width": 2560,
+        "height": 1248,
+        "duration": 5.166666666666667,
+        "bytes": 7816386,
+        "sha256": "9268c36ece12a41f37a1b91eb71a1863a4fc2fe3b03edc56eeb6eaf6b11974ae",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T012",
+      "room": "客餐厅",
+      "number": 12,
+      "source_sha256": "0a905896e3347e1f5629d5faacce7a8cc2be59d3544278796d7e360b51c8f9ba",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T012",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T012.mp4",
+        "width": 2496,
+        "height": 1238,
+        "bytes": 6534255,
+        "sha256": "b89fa40ee6668d07ca621d2106ec49ef69611c38d1dda749b148336f81e87eef",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T012",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T012_2K.mp4",
+        "width": 2560,
+        "height": 1248,
+        "duration": 5.166666666666667,
+        "bytes": 4330027,
+        "sha256": "783c7acba8f8e8af569dcb88fe400910d0a67c408b2286bd5d22a0b40a54d032",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T013",
+      "room": "客餐厅",
+      "number": 13,
+      "source_sha256": "d367f0173861f5bf8aade530236dff2345f0ca16a4140b2448b1457ff51ed7fc",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T013",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T013.mp4",
+        "width": 2496,
+        "height": 1036,
+        "bytes": 4366163,
+        "sha256": "b3e2fccb8958dde3b0a30b4d9320381982a916bb273db7c942967d4bdb8b1dcd",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T013",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T013_2K.mp4",
+        "width": 2560,
+        "height": 1056,
+        "duration": 5.166666666666667,
+        "bytes": 11022717,
+        "sha256": "c653e3de1414c3242621e52ada9c0ac3ee93577b59089a37c65767d777ae2726",
+        "label": "旧批次 · 11月14日"
+      },
+      "api": {
+        "id": "T013",
+        "label": "H3 API",
+        "width": 2944,
+        "height": 1248,
+        "duration": 5.166666666666667,
+        "sha256": "672076f60299399adfea86b2ec3f91aabaceb71c61c8015dc4138d7d24ad61bf",
+        "bytes": 2680258,
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/comparison-api-originals-20261130/T013_API.mp4",
+        "seconds": 236.648,
+        "image_role": "reference_image"
+      }
+    },
+    {
+      "id": "T014",
+      "room": "客餐厅",
+      "number": 14,
+      "source_sha256": "48e41df48af6a7e3c763face16691ccc4fead6fb1d55ca63684e28105509a161",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T014",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T014.mp4",
+        "width": 2496,
+        "height": 1036,
+        "bytes": 6894345,
+        "sha256": "b1a747068a6235976fcb3058df35d23f8aa256423e67f5a41a9688be38f2b039",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T014",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T014_2K.mp4",
+        "width": 2560,
+        "height": 1056,
+        "duration": 5.166666666666667,
+        "bytes": 7097700,
+        "sha256": "2be9fbbf7ac62434b115a94e9d86451ab33c8d91932dcc33d3d7b0d66242ed2c",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T015",
+      "room": "客餐厅",
+      "number": 15,
+      "source_sha256": "36d879ad7397fa2300291dc6859bc7d2c7339548be70b53ecfd5d5603912b8df",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T015",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T015.mp4",
+        "width": 2496,
+        "height": 1194,
+        "bytes": 5079502,
+        "sha256": "94a95cf3b3d898ec24a545e43bda41ffc03dee6fe8b7e38813684ad046f01391",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T015",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T015_2K.mp4",
+        "width": 2560,
+        "height": 1216,
+        "duration": 5.166666666666667,
+        "bytes": 5549847,
+        "sha256": "d0375225a19c52347c8cae3bcd23bc5ddadeffb6c80af492a52553ce9a340618",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T016",
+      "room": "客餐厅",
+      "number": 16,
+      "source_sha256": "53c8b1eae26fc2afe1d21480b627e22a66c5b537eee041bbac2f8e0920560d69",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T016",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T016.mp4",
+        "width": 2496,
+        "height": 1246,
+        "bytes": 5909620,
+        "sha256": "8168b310ec745a039904f6eab1b004b8f4c80c210633887877996c0d12e0d62b",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T016",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T016_2K.mp4",
+        "width": 2560,
+        "height": 1248,
+        "duration": 5.166666666666667,
+        "bytes": 7930957,
+        "sha256": "fa4c886215054f7adf9c650e9c7110ccf64c6733eb85861a2c19a128ed456c25",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T017",
+      "room": "客餐厅",
+      "number": 17,
+      "source_sha256": "683b38b8af998912b16bec68d67892cef369e72c69aa3577173ff9016b6cff3b",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T017",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T017.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 22667612,
+        "sha256": "ec4c92ecb323699cf51ba261828ed526cf57d34c2ec1db846a638c91bdd51030",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T017",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T017_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 24108226,
+        "sha256": "7251538b2005c977fc8c38dacd155d3045e4782e3a3c8d2d0aa86bb58400b6b3",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T018",
+      "room": "客餐厅",
+      "number": 18,
+      "source_sha256": "67d7d7ee283f23d2be004c864d782b984021c075e0a486529b3a1349022b9a93",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T018",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T018.mp4",
+        "width": 1732,
+        "height": 2308,
+        "bytes": 12097329,
+        "sha256": "499db85718e7beef7754bde6d8cd3a21da6318de4edff59652e3a2673f903c60",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T018",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T018_2K.mp4",
+        "width": 1920,
+        "height": 2560,
+        "duration": 5.166666666666667,
+        "bytes": 21672733,
+        "sha256": "c907eda68972fed724714b9cfb28227c8f89a64ef8a475eb80bc31207ebc3129",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T019",
+      "room": "客餐厅",
+      "number": 19,
+      "source_sha256": "f149e836dde4aac6dd5cabc0f05ab4bed6b905f86a074598d4d3ee2613faf7a3",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T019",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T019.mp4",
+        "width": 2496,
+        "height": 1372,
+        "bytes": 5163466,
+        "sha256": "3f7fac7669af9c7ee8bb6b340a4fae6b5fa2ae4c474753afe7621c531df79fce",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T019",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T019_2K.mp4",
+        "width": 2560,
+        "height": 1408,
+        "duration": 5.166666666666667,
+        "bytes": 7534865,
+        "sha256": "a26fe0eaf6aa0c2f6d19d76364e8cbb792c702a8ba31449b458c64b2f1a64bed",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T020",
+      "room": "客餐厅",
+      "number": 20,
+      "source_sha256": "a72d220b43631602b71f27fa27fc8f63baa45d30baca527e6d012ab85f402783",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T020",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T020.mp4",
+        "width": 2496,
+        "height": 1308,
+        "bytes": 4826145,
+        "sha256": "19f4d6173f43b9bb60a0d4e794fcb5a08d81e8e6bf155b56fa14f864f7c70da4",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T020",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T020_2K.mp4",
+        "width": 2560,
+        "height": 1312,
+        "duration": 5.166666666666667,
+        "bytes": 6932599,
+        "sha256": "fbdd6b2fdc3c83fa4189b7b90b37ec02168f1de818d3c80930b42e539f7389c5",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T021",
+      "room": "客餐厅",
+      "number": 21,
+      "source_sha256": "e1b2922bccea8e7782bfd943630e738e56c995a64f27b1a6c6d82687bf9eae0c",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T021",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T021.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 7261838,
+        "sha256": "5678a7c7c09a4b4474a5494a42e8d13c0e7ebf005d22b9ea89ca02dff05c61e9",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T021",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T021_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 10473824,
+        "sha256": "56a89662aa4804183dbddcd673c729952ddc2cf445b65ddc37a525552c9e0ae6",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T022",
+      "room": "客餐厅",
+      "number": 22,
+      "source_sha256": "5e445e599cb95757ea0e849dad2d36b39c9dcb6953715917c43fc7a88cd2c2b3",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T022",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T022.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 9573460,
+        "sha256": "720cecfb5173d69301b93afd8c9232bb298d1d4b247bf58797d148e7f3936670",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T022",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T022_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 8047870,
+        "sha256": "dc921c1e0f817a14e72d03f2606e2083fb6879db0ffff0469f39280879d3a348",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T023",
+      "room": "客餐厅",
+      "number": 23,
+      "source_sha256": "e8cbb0042c746fc72462406ed4078859c799ae8e4c064b28c8f119cc204f8ec9",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T023",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T023.mp4",
+        "width": 2496,
+        "height": 1316,
+        "bytes": 14965827,
+        "sha256": "0e161d1a93cfaec2a2fc222b77acda77955cdd0311f7cca4cedb6af1398c59b3",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T023",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T023_2K.mp4",
+        "width": 2560,
+        "height": 1344,
+        "duration": 5.166666666666667,
+        "bytes": 12305408,
+        "sha256": "232e3c291e53fd323b3cbc4861482c1e350f8a8a832ddd7aa2856ecdade8399d",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T024",
+      "room": "客餐厅",
+      "number": 24,
+      "source_sha256": "edcfa4589e088670bda2a5aac58917229b1042411799736049eeb00a0f0f9589",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T024",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T024.mp4",
+        "width": 2460,
+        "height": 1624,
+        "bytes": 8910900,
+        "sha256": "d95e3d45fdbcc1f89cde20e6db2f44d9f38e6bb9649b81925c46c171b192593b",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T024",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T024_2K.mp4",
+        "width": 2560,
+        "height": 1664,
+        "duration": 5.166666666666667,
+        "bytes": 6742927,
+        "sha256": "1e4f0822f325e1a84abaa8ee5c28a3ca255029499491d6774521f8f939789e58",
+        "label": "旧批次 · 11月14日"
+      },
+      "api": {
+        "id": "T024",
+        "label": "H3 API",
+        "width": 2176,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "sha256": "638d6de4326bf4e42b5b4c77ab33d052b1a2c1150bad36270b90cb171827cf07",
+        "bytes": 2454710,
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/comparison-api-originals-20261130/T024_API.mp4",
+        "seconds": 257.732,
+        "image_role": "first_frame"
+      }
+    },
+    {
+      "id": "T026",
+      "room": "客餐厅",
+      "number": 26,
+      "source_sha256": "66991b7b3350002bcfcdad472c464dc6ed3daae1d9a53019687a09cf61e8bb07",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T026",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T026.mp4",
+        "width": 1732,
+        "height": 2308,
+        "bytes": 17744202,
+        "sha256": "4a7bcc940426a31b9e9dcb4178f26efb4c99707106f939a2926e19ec3952da79",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T026",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T026_2K.mp4",
+        "width": 1920,
+        "height": 2560,
+        "duration": 5.166666666666667,
+        "bytes": 20197401,
+        "sha256": "64f143e7736b56fcfdbb261b220020143e5f17b5454085e0bf045d8680dd6ffa",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T027",
+      "room": "客餐厅",
+      "number": 27,
+      "source_sha256": "9c01b5808dedd27d226f1c22494e7a485412462018810bef715dc8e68f54f368",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T027",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T027.mp4",
+        "width": 2236,
+        "height": 1788,
+        "bytes": 13332693,
+        "sha256": "f4155313138e19d91412b0890471b3072e046c8e3d6fa9f189657e11ef96f7a7",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T027",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T027_2K.mp4",
+        "width": 2560,
+        "height": 2048,
+        "duration": 5.166666666666667,
+        "bytes": 11383836,
+        "sha256": "f18285434afa9dc50fa200ede8b41866636c5457d70c2fc74a686f2e22114d75",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T028",
+      "room": "客餐厅",
+      "number": 28,
+      "source_sha256": "f54e40aee070bc32669ec13744bdb957702e2858cbb4f4840a470a6c9fd28119",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T028",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T028.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 5131183,
+        "sha256": "f3b998317a258437dc349f6050912ddd3ba982956946908e94171b2e01f3678b",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T028",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T028_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 6920652,
+        "sha256": "efdad233a463d0e58b58924f7045ffc7c6784b45ce934065d4009c39f635097b",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T029",
+      "room": "客餐厅",
+      "number": 29,
+      "source_sha256": "cdaa5e32cf365f4efdb2a86f4ad98e73dae19f42238072f8e1b6bba040cb214c",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T029",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T029.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 11497869,
+        "sha256": "d00f9c3d132e1e1168ade727e5e301d6391722a0b24e4b396c86f1954ad04fd9",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T029",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T029_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 11914105,
+        "sha256": "28a95d80f43db247b75e7823dddfc4c7912d9a8a947a927200bb58f62fc7a0d7",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T030",
+      "room": "客餐厅",
+      "number": 30,
+      "source_sha256": "29e728dd6fdb78e239428ed914b114c0fffb566e70194a9734725fbf11e61b2f",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T030",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T030.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 5963235,
+        "sha256": "57f9e31302a0b92f06c8b91d8dc001cbce3e7383ed8b99d6675fd386135e9363",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T030",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T030_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 9455046,
+        "sha256": "9347e97a21ace52d7cd2c394c1a7e4ab5565561f556b0bf6c87822e8021304f0",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T032",
+      "room": "客餐厅",
+      "number": 32,
+      "source_sha256": "f9e9aa5eedcebb4b906c99b1c628e1d16d91e69dcdedecdbdf1d135d23ecc0cc",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T032",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T032.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 5232572,
+        "sha256": "40ad8187e62d41490f687efe43feac6d03ddc10410d62392703ae4046047eaec",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T032",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T032_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 5948293,
+        "sha256": "62239691d43e4b2f89b4d84a454d2f34c6742b682cdb1644eac12383c6301355",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T033",
+      "room": "客餐厅",
+      "number": 33,
+      "source_sha256": "463764a2e958d01cf428e3e62558bdaf10b53ae1e60146b91a93ac7dc4c569d5",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T033",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T033.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 4472853,
+        "sha256": "52f31156c8f4d1a421ee2be4526f82e440a4a86a001ae2ce4173a0451e82f752",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T033",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T033_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 7514716,
+        "sha256": "e557ddf9d6161cc03752a4f3bcd2aab9778cf6e1bfc848ea431c4172d68e15b7",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T034",
+      "room": "客餐厅",
+      "number": 34,
+      "source_sha256": "c3c93b6c7b9a41184c8ff2a99a90a0510ac5c9e4f28cbfeef7cd6fa22bb33893",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T034",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T034.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 4367204,
+        "sha256": "5d87ec266d2f12661f9970fc66d8e2e89b66b40e8f9e6e02957f2dc7dc71eae1",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T034",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T034_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 4970101,
+        "sha256": "512e23c02360d41f3edd923f205d0d29e10f43b93506113c870c181631a47fa3",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T035",
+      "room": "客餐厅",
+      "number": 35,
+      "source_sha256": "b54c965a90735d0db05ab0a19194724f501f5b9319f8d0ede809bdb1223771e0",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T035",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T035.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 6406425,
+        "sha256": "d3bf96f960908919b0b1ff0f1df3e2f6f4fbd0f536829eff345b15fabb734bae",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T035",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T035_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 8747186,
+        "sha256": "eb32222ce9cce36665d7a4f59ad4c446e6956de55fa45b6953c990116b008fb2",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T036",
+      "room": "客餐厅",
+      "number": 36,
+      "source_sha256": "1a8b92df13fe70799fbf7a08815aab93ff5bfd61a6d09d510063a0e8ebaa60d8",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T036",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T036.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 8846116,
+        "sha256": "a5f67ce787343389c6b86ccd3626c271b843ed465a0532737a3de92529aec47c",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T036",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T036_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 10139246,
+        "sha256": "618edb32cb451234dbcfb28828d22ecc9c04dba0ee93a0917a76cb30f2492129",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T037",
+      "room": "客餐厅",
+      "number": 37,
+      "source_sha256": "22f596a8ed3f0e5ee0e66b5883b03b670e67ef17001a418bd6cccafd73ff36a0",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T037",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T037.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 6180945,
+        "sha256": "f3f382db00619db208c8dd0d63167d013365488907fea006ea74713e3be355f1",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T037",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T037_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 10032430,
+        "sha256": "c7fa0a91fdc6c18f08444b558e699aee734e3524225e1d667972e094891d2c4f",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T038",
+      "room": "客餐厅",
+      "number": 38,
+      "source_sha256": "caf6fd466c49755b5cf3083908afe35ca7dfd537a62adb01c350debf1c24b94e",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T038",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T038.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 6006669,
+        "sha256": "b5c57b4bf3a489eaee16aea7db2714bab4ed6247c1be8c7fd092b6264c271bfe",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T038",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T038_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 9709138,
+        "sha256": "f91e668a68dd8bb3b98564dd9de0f0b631c4b69bb49923659999c59591377510",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T039",
+      "room": "客餐厅",
+      "number": 39,
+      "source_sha256": "f5509d9868545c818a9cfafc21fa0ab5b4ee0f53229c151b8bcc88ff3a8876cb",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T039",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T039.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 9962361,
+        "sha256": "39aba396f1c4fea144b24158ebff7aa7c04538011ee85376d0655a64c291c3be",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T039",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T039_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 9807183,
+        "sha256": "bc8eae990c2fe41c3ca8ba0f7873570bd2b492ed4182fa1f4427b1078244f119",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T040",
+      "room": "客餐厅",
+      "number": 40,
+      "source_sha256": "8ae370ddc0713f9e18e552b78e4965a528862f08c3910ad651b9b6ebf3c8ffa7",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T040",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T040.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 12344719,
+        "sha256": "300d028db6194f36da607c5ed95550e7d67ed00f1d75184012cdfe6a9af4a743",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T040",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T040_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 10209434,
+        "sha256": "9feb9d7be9869b800f24b9eac64fd49d960ff64a411bb72e56fd6ddccc436b5a",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T041",
+      "room": "客餐厅",
+      "number": 41,
+      "source_sha256": "ea317e112248e6be9eb7bc62a5beda64f9366630933bbf23990431c08c4e76c4",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T041",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T041.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 8429828,
+        "sha256": "66eb47b212411d36e68c4e2f482296699ced7b6a3f5aace6072b0b0083a05597",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T041",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T041_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 12020459,
+        "sha256": "c8103c9e7f7c23385c3a3a62fca425f34e7b033d4e15537e610f997dd9bf7b93",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T042",
+      "room": "客餐厅",
+      "number": 42,
+      "source_sha256": "6a7d17bc638c5ee1241d6c7594396819e427b826f8453a683a75b14fb67c467b",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T042",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T042.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 5603106,
+        "sha256": "ba0254013340eea4d553c9364653d480e01156c7dc512c4613a208b8c6a142af",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T042",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T042_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 12298303,
+        "sha256": "0768ece301cc75185b01d9cf72ac39d2eb1ea3c7dea2ee97670fe9d886624e61",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T043",
+      "room": "客餐厅",
+      "number": 43,
+      "source_sha256": "0c4348d24947e6fd414c5f7c576b42ab4e4c8df9dffabe46ace07d88e601c8cc",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T043",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T043.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 7645883,
+        "sha256": "e93a4dd715b6112668b9f80d0661edb98e32d7b215165a7b3a6f8af87162327e",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T043",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T043_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 15912745,
+        "sha256": "536c8fe0586dc2192fd06fc0931cd55cdf81cc2e4aae017cee29360ba11e9439",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T044",
+      "room": "客餐厅",
+      "number": 44,
+      "source_sha256": "c9c1b2bc1f92d46d1ec5d4bb003878cbedb8b4d6ccb0d2a7a916ed27544abe8e",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T044",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T044.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 4824354,
+        "sha256": "83b5d6ef00b7d4a9dd485ae3fcbfa1f33904c4a3b4354b798d70d701fb3f988b",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T044",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T044_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 7193572,
+        "sha256": "63f2d199c8672ceea9c520372275cb07e92bc5895e2e38ef72fe4c1f398e030c",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T045",
+      "room": "客餐厅",
+      "number": 45,
+      "source_sha256": "3d5a9aa6617589d73f7e74985a65a840cb2069449759dc930315f9ae37cf4d62",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T045",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T045.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 8623658,
+        "sha256": "8d49183e5d8c9d633dec080f9c843a93733e4747ea9a10bdd2cef1b836c57593",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T045",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T045_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 17403062,
+        "sha256": "9e673c07dd38ac4c9f105c3232e67112c1a3ed33c681a0da79755647b395dae1",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T046",
+      "room": "客餐厅",
+      "number": 46,
+      "source_sha256": "e4f8e6573a23892d0f9eba04615b1027e979f8118dae84990a24cb02a593f387",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T046",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T046.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 6388385,
+        "sha256": "9be52e17a14f52032a5e8ae324135337c6710d03cba8ef33843d82c92ff6bfe2",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T046",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T046_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 11977258,
+        "sha256": "01939abf0d3d1a362c1de5a2a50852df4eb873e70f26ffdfe1995754f48f7ee4",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T047",
+      "room": "客餐厅",
+      "number": 47,
+      "source_sha256": "dd8340e48e8be72ac58d3234e4ee8c0b1f80cff97dd5c59f3abf4811318890ac",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T047",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T047.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 8651013,
+        "sha256": "85713ac93bc6593f6793d1f2d839b4b30be055a11cc6076c15f3dbaaabd2276b",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T047",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T047_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 9139620,
+        "sha256": "dd07edef14853f2ee1109311ca1f20e8a40353001a95a5e40b754e8c2cab61bc",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T048",
+      "room": "客餐厅",
+      "number": 48,
+      "source_sha256": "99787ca2d067e824eb5b2ea0c4aec379a303e410f493e2004df4ec64c747bb6a",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T048",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T048.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 6795903,
+        "sha256": "65619c21b9dcc2d7e6e2d9b92eb5186d42634fc74139f02cb95c4f7ab4aa3ee4",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T048",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T048_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 12076998,
+        "sha256": "0540c2f3563120d6679b4d3187c117c5711e32f2a939255457cbcbd0c4a4fbe5",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T049",
+      "room": "客餐厅",
+      "number": 49,
+      "source_sha256": "f1b6f2b49ed2d013f9c1f7287888aa3ec3392ff0effab84c9b53331b53e65828",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T049",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T049.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 13337894,
+        "sha256": "3168b6327c982fff1c185acd2647f903967a558525d88b813a066a0724ac9d0d",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T049",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T049_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 13303785,
+        "sha256": "6661015c0e8a1234b3ec4b667b6069041f25dc1811d25975060a5da28618dc8e",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T050",
+      "room": "客餐厅",
+      "number": 50,
+      "source_sha256": "8ddc476bd1b26c0b4e6bf3d95fe81a9af9f02ba01d72a14fc40b687a81e0259e",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T050",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T050.mp4",
+        "width": 2496,
+        "height": 1404,
+        "bytes": 7822296,
+        "sha256": "2cef430958fc67479556afbc296e5b24686aaf9898b313fe18a8a67adfef0cfc",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T050",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T050_2K.mp4",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "bytes": 16926884,
+        "sha256": "56448475da88a9618630d52f6bd752764642bae49f21baff057bce41a0933301",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T051",
+      "room": "卧室",
+      "number": 51,
+      "source_sha256": "59a408001d19863cca985a448d3bcb8b530ffce591fab8848fd5c83966c64564",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T051",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T051.mp4",
+        "width": 2236,
+        "height": 1788,
+        "bytes": 11867656,
+        "sha256": "2919a63357c8a8240da9715652a3020805b57d0583c626ab81d9f774a1f7cc02",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T051",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T051_2K.mp4",
+        "width": 2560,
+        "height": 2048,
+        "duration": 5.166666666666667,
+        "bytes": 12101173,
+        "sha256": "a09deb99d48fb914df7fef9c1c5e50b3d4c78ea11ad6609cb282b20995e6f45d",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T054",
+      "room": "卧室",
+      "number": 54,
+      "source_sha256": "6af63476f77a5cdd5720e6eff0d8d32cd7650f7f001500eb868a293b4ef4ae8b",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T054",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T054.mp4",
+        "width": 2496,
+        "height": 1278,
+        "bytes": 5382487,
+        "sha256": "c8f612331c0ed5a29f4f7ddc9609f95b937695d7e105345a4cb09593b22bd154",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T054",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T054_2K.mp4",
+        "width": 2560,
+        "height": 1312,
+        "duration": 5.166666666666667,
+        "bytes": 5906957,
+        "sha256": "4e387cbdeab19c426aeefd51201958a861576a23b4b898ab3517d3825475b192",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T055",
+      "room": "卧室",
+      "number": 55,
+      "source_sha256": "78c7f6ed912411180310e0fe9d902279cf59c884f0a167fe53dbebaa49677a77",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T055",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T055.mp4",
+        "width": 2496,
+        "height": 1206,
+        "bytes": 4193007,
+        "sha256": "745439951af9def88d93d277ed8010ec2206d98d7d4b4ecdb21555ab729301d9",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T055",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T055_2K.mp4",
+        "width": 2560,
+        "height": 1216,
+        "duration": 5.166666666666667,
+        "bytes": 6722953,
+        "sha256": "e18f7dd52fc0ed666531bbda839ab1e592566734c05f46f75a0c2eaa024ef4e7",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T056",
+      "room": "卧室",
+      "number": 56,
+      "source_sha256": "4aa845f10131762f68197c45f643340a33988a269b8285734a9726f8ecfee029",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T056",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T056.mp4",
+        "width": 2496,
+        "height": 1196,
+        "bytes": 8053459,
+        "sha256": "3b9d6f3666b240d98858e77b9e6f39724c54bc49e818bdec266e4525427ad819",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T056",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T056_2K.mp4",
+        "width": 2560,
+        "height": 1216,
+        "duration": 5.166666666666667,
+        "bytes": 7205822,
+        "sha256": "062fbfc428d11c58cc1e865dbf2fbddfda2cba5e37876949fc0082734a62e64b",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T057",
+      "room": "卧室",
+      "number": 57,
+      "source_sha256": "2bc87a22d0be44f1a0c0a91c74dcbcb32cdbe895126c30fd589d34e5920e630a",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T057",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T057.mp4",
+        "width": 2496,
+        "height": 1236,
+        "bytes": 4486114,
+        "sha256": "b092c0cf9ca177bfd65bc350a571d8ebf3bf21800d78d4b695a5cbe7dfe80232",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T057",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T057_2K.mp4",
+        "width": 2560,
+        "height": 1248,
+        "duration": 5.166666666666667,
+        "bytes": 7854367,
+        "sha256": "835d96275769b6e66ba22e745e2304dbc5c3c7eb26929053eb36a6fd66b414fc",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T058",
+      "room": "卧室",
+      "number": 58,
+      "source_sha256": "4209796ad5bc1eccb68d58966ee463086842af4f5ffb681a0ec62e7dd1d1c2b0",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T058",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T058.mp4",
+        "width": 2496,
+        "height": 1316,
+        "bytes": 10521273,
+        "sha256": "009eb3bcedbc787838800dcaf579e3b452a40baa18beecc08d04fe878e874dd2",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T058",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T058_2K.mp4",
+        "width": 2560,
+        "height": 1344,
+        "duration": 5.166666666666667,
+        "bytes": 10816126,
+        "sha256": "be15f88cecc8f030f82614313c57ea019813651cf4242cbad3e0d538b9fc023f",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T059",
+      "room": "卧室",
+      "number": 59,
+      "source_sha256": "cee9fb8e9ac7557a03ea38a1a45d77243207fc45dc89da8ac1e2dcfe39373b49",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T059",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T059.mp4",
+        "width": 2496,
+        "height": 1036,
+        "bytes": 4803987,
+        "sha256": "a7a86180cf9348f68f2c9c4dc2105a0333a9146f1d532c92d549bc922840dcbc",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T059",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T059_2K.mp4",
+        "width": 2560,
+        "height": 1056,
+        "duration": 5.166666666666667,
+        "bytes": 8045135,
+        "sha256": "0638c745813307d2bc09b6e3de64854201b4147d9b349ba48a334da82786fb20",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T060",
+      "room": "卧室",
+      "number": 60,
+      "source_sha256": "c712b02eeb821905bebf694c5a5c91d5586f3a343294920d8da4034adda02633",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T060",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T060.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 7783328,
+        "sha256": "c9bb74f7f7b8f6b9baf63161edc07a7a1ec8c50dfa4464de64e50acf9057b57e",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T060",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T060_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 11071135,
+        "sha256": "72d621273fdc0474eedbcf5c92e4f473717b1eae61d2dcd78cd2dc4082b924c5",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T061",
+      "room": "卧室",
+      "number": 61,
+      "source_sha256": "af82967d653860d2e2455f6359531dcf65074af7336170a7219eb56a57ba8dee",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T061",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T061.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 30561872,
+        "sha256": "9db7e9b77b248c05f6201c556439ddd7ae9f17defb276cdddf9939093386a8cf",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T061",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T061_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 17113702,
+        "sha256": "d36a7ec03fcef9404e56f7749a5c5a53148afc56fa123265c3b4a9f628a8729f",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T062",
+      "room": "卧室",
+      "number": 62,
+      "source_sha256": "d1a30b2f62230868f81a93ff1dd110c085e705bb58ba8bbba14f7a33573c0d1f",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T062",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T062.mp4",
+        "width": 2496,
+        "height": 1248,
+        "bytes": 3342270,
+        "sha256": "0be97dc09d5427b9575ac7cabdd4a688bab751178d7225fcbcd16e79f65c08a1",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T062",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T062_2K.mp4",
+        "width": 2560,
+        "height": 1280,
+        "duration": 5.166666666666667,
+        "bytes": 6303862,
+        "sha256": "3e297d4f2d7dc0bc274d7c92664a59ff745a7103ea731e1f8a1652402b61809d",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T063",
+      "room": "卧室",
+      "number": 63,
+      "source_sha256": "521c349d57ce27efe4a6e6d32f2fdf07c206f1c2a9b4bace17148d0e70272297",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T063",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T063.mp4",
+        "width": 2448,
+        "height": 1632,
+        "bytes": 5856516,
+        "sha256": "cad4425f81e99e79e75e50b0f7a7bdbc03be861fa489283dac06277aefacad94",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T063",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T063_2K.mp4",
+        "width": 2560,
+        "height": 1696,
+        "duration": 5.166666666666667,
+        "bytes": 5116319,
+        "sha256": "70863ff6339bb63beba945fa5d2ea9da0bd67291f03158bd7e7646a4ad2f828c",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T064",
+      "room": "卧室",
+      "number": 64,
+      "source_sha256": "9de5dd3f924fac74e09455a0f25c270c87e21577befc9499e1030aa142af40cc",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T064",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T064.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 7594524,
+        "sha256": "5a1df130dce6c46281088796b905bf3735c85bdb9d22a9342dc300c5da276b86",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T064",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T064_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 8872148,
+        "sha256": "8686954a1735644fb0b3d31575c1a841bc64d014f79415a5afcadca6a4b7b918",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T065",
+      "room": "卧室",
+      "number": 65,
+      "source_sha256": "c8af6937ca723c4f52d8b30fe1cc01bd29a68a611aed503d269b3bc96bd20506",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T065",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T065.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 10241894,
+        "sha256": "0c6a33432e8e0a180e1226638a98654571db8e80e4c39137d32a2e8ca4a3141e",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T065",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T065_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 17729250,
+        "sha256": "5bf1447211da8ff5f747a6e1ecbe32aa58f426ebb7b0c286f404583e36ec6091",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T066",
+      "room": "卧室",
+      "number": 66,
+      "source_sha256": "31ad497dd7062860da8188ae99e01b5e29f3805bf30e3ba5f290805feea17903",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T066",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T066.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 10089043,
+        "sha256": "868f213ac3906b5f6ab8a49c509dbc8fbaa2419ae7e8627b941fb65a2887a361",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T066",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T066_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 15549236,
+        "sha256": "c5fb5e2e62949f6f672fb9efefe071a58f534c4585d160c4a5bb0bde6d838eab",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T067",
+      "room": "卧室",
+      "number": 67,
+      "source_sha256": "28cc6397084802fd9366c7d3cfb633514efcd6ba851467797099d617bc89f4f2",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T067",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T067.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 19696186,
+        "sha256": "ddef737496b9be6352609abda067119e19a6108407aef9a24f8717dc56b232b1",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T067",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T067_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 21949422,
+        "sha256": "d39aa0128e298be4fcb1b037a569c18d74fd69c85e92726106ca36b00dfd4804",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T068",
+      "room": "卧室",
+      "number": 68,
+      "source_sha256": "1e519f7457a8b492794b54db37d73b041b11298e5f25e31ca2fc857e453ce276",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T068",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T068.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 14047970,
+        "sha256": "2b53edfa1adb12e1b46047915b3cb4a8b7f373c0c1515f6c3075aea1cbd6a5ca",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T068",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T068_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 25592972,
+        "sha256": "deffa7f4553e511eb2cef12124510299ad8a3cd4bae2c8a0b3baa26e6e508e56",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T069",
+      "room": "卧室",
+      "number": 69,
+      "source_sha256": "e4ea09a7091a439f4f8b2ff12cd456a4a18cafcfdfbd122b4ed253f5d64d7792",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T069",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T069.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 7290558,
+        "sha256": "5ee1eb24b451791b2585effb3b2f195f796011392605faeaead7127a09e07871",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T069",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T069_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 10010313,
+        "sha256": "586c92cd6ec1d749edbd4ed4ced38f7fda13f8aa47338cbadb93d3b60fc4fd4d",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T070",
+      "room": "卧室",
+      "number": 70,
+      "source_sha256": "ec869d62fb08512c6415cf41fdfa4760fa97acfd2de8188fef44018ab0b816d7",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T070",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T070.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 9624503,
+        "sha256": "10f7bcc1d57cec301e2abc56e3fbd23ac61a4a1f662fcf1e42db24d8c8db13a6",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T070",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T070_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 11812254,
+        "sha256": "0eeb408ce67e968614df1ff35cde1618e2a0d7ac32131af857dc800800dee41f",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T071",
+      "room": "厨房",
+      "number": 71,
+      "source_sha256": "3d938cdf1ad584c65fb98a41e010f0a28bbf09545955dea0c8f395183ed88418",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T071",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T071.mp4",
+        "width": 2448,
+        "height": 1632,
+        "bytes": 10011001,
+        "sha256": "491e931c10e2d4f7cfcb035d7715e089d1b29c5aff45227c0a05b87c39ba5e2a",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T071",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T071_2K.mp4",
+        "width": 2560,
+        "height": 1696,
+        "duration": 5.166666666666667,
+        "bytes": 6376138,
+        "sha256": "cdcb500e4dc485d619a3e9a36ebbb45976b977a9d816e6b948c23590b12f890b",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T072",
+      "room": "厨房",
+      "number": 72,
+      "source_sha256": "c7f5cc78f487a840b86629ed1c39837a64314325654ae7e8a702da5e64e10fba",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T072",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T072.mp4",
+        "width": 2496,
+        "height": 1308,
+        "bytes": 4543721,
+        "sha256": "bfab276abd3695c4b8db8c735426bd2ae79431c9e117f4368309dbaea2cbb6d4",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T072",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T072_2K.mp4",
+        "width": 2560,
+        "height": 1312,
+        "duration": 5.166666666666667,
+        "bytes": 8388085,
+        "sha256": "3efb85a4c9f53cf0ec84a80891663bf9112248c25fe18df754bbeb020dc06d18",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T073",
+      "room": "厨房",
+      "number": 73,
+      "source_sha256": "34f1c4b98be1a173f4d1014443974bbb4d117ce42115c85d7d04e55c02e58246",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T073",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T073.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 5995252,
+        "sha256": "2b305397314c4f60d69bec497ec7bed17b9323a476c91b4344a7dd729535a508",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T073",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T073_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 10420239,
+        "sha256": "6d5dbb59c98f56489d344d8befa962706dbfbf9985179c5dfab6e6397287b675",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T074",
+      "room": "厨房",
+      "number": 74,
+      "source_sha256": "e30a0bc90ee21b6a25c0835b8ad7ba87a77ddca2ad3f718fdc0b85f1dfb58089",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T074",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T074.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 4173076,
+        "sha256": "fd0e9750c3df4b11ec383538eefb384871c467fba416d808dfd532a8469524df",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T074",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T074_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 5764438,
+        "sha256": "02a2cbdc9acf97e9346ce359ff94ba1e5be66df6cc98a0889ea2f39eb9245a56",
+        "label": "旧批次 · 11月14日"
+      },
+      "api": {
+        "id": "T074",
+        "label": "H3 API",
+        "width": 1920,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "sha256": "9f9e7c57d635a0e023d962b1f8dcad1b99bfe17c6557b2a3103704040fd967a0",
+        "bytes": 1891890,
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/comparison-api-originals-20261130/T074_API.mp4",
+        "seconds": 182.399,
+        "image_role": "reference_image"
+      }
+    },
+    {
+      "id": "T075",
+      "room": "厨房",
+      "number": 75,
+      "source_sha256": "5d87377978284af81ee760df6619a7b0897b22aa2218cbd218660ac82da6609d",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T075",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T075.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 8117756,
+        "sha256": "aa55c90685d24342f5ae6dc156170f9b612af492f4c9227c056d02dfd0dd33b5",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T075",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T075_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 9916660,
+        "sha256": "9d3896d237f750f9a544fd58d9cb3964288d30624685068aa8752449fbd093e8",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T076",
+      "room": "厨房",
+      "number": 76,
+      "source_sha256": "1ce50e0140ef238bcab34f12632406d63edcc0d082e7753360c21d6857bf457b",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T076",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T076.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 3132348,
+        "sha256": "05e81f2cf1b0a2002ceee8e568bb5186da60afd52413e3d273a14cd8a909122e",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T076",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T076_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 3972427,
+        "sha256": "54cb4987e969bab3d581546969ff456b86ea3461c396222e888eb929890e8875",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T078",
+      "room": "厨房",
+      "number": 78,
+      "source_sha256": "cc1c035bacc742e316d4637345c38042cd1d0d9b3dfe9d838f21a1a9369f681e",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T078",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T078.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 4287570,
+        "sha256": "8d69171ff41e5cb0db4ae159313afa9c52c993592515a27d297e4ffa7c6d738a",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T078",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T078_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 9245764,
+        "sha256": "1ff4ce104529cba7ff0815d82be1032384a631ce3a7522280b5d89a06dafdce1",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T079",
+      "room": "厨房",
+      "number": 79,
+      "source_sha256": "d1de848ed1afe1023ee2bf190e66dbdad1b8c43355399b7c86627aec85397661",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T079",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T079.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 12218272,
+        "sha256": "03acf75f252f4e53f31bce3cc522f185e955ea812e241ebf2f682ae6f0897808",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T079",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T079_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 24974415,
+        "sha256": "4a7eeb96f454622924ff5543791cb5c1d6552f7fe17bd95adde542eea2fafe20",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T080",
+      "room": "厨房",
+      "number": 80,
+      "source_sha256": "eb891bf38dbb26a501be28b5de5c4751b35d26d62b884cf6801557d316187859",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T080",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T080.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 6607268,
+        "sha256": "8efaa6a084600865dc44b54c46cc297bff8dacaefc301b224251f0679757518b",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T080",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T080_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 13844532,
+        "sha256": "2961c6902387e7842cc0f4d4b115439254cfd414bb3f5f8cffdceff497083303",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T081",
+      "room": "书房茶室",
+      "number": 81,
+      "source_sha256": "89d92062fe514fdd336c17c849d3755d74054c9c918a45b0c9cb25f8ec847031",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T081",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T081.mp4",
+        "width": 2496,
+        "height": 1272,
+        "bytes": 13677607,
+        "sha256": "61769430699bae2ed32ff2b19c48390a795e34c0a215a7458a070675da97970b",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T081",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T081_2K.mp4",
+        "width": 2560,
+        "height": 1280,
+        "duration": 5.166666666666667,
+        "bytes": 14833521,
+        "sha256": "0c1b3a75b8d50d7d2076576bcdadc83525949a459bb477317ede58d0a86323cf",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T082",
+      "room": "书房茶室",
+      "number": 82,
+      "source_sha256": "cc0924d8271392968d8eb685a2f3f493f219c15c81d50a1763c120af8741a1d8",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T082",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T082.mp4",
+        "width": 2496,
+        "height": 1194,
+        "bytes": 3426928,
+        "sha256": "4cad4efb58056ef01eb93597b5b801fb70f112d4464436dcaab2e57626456408",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T082",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T082_2K.mp4",
+        "width": 2560,
+        "height": 1216,
+        "duration": 5.166666666666667,
+        "bytes": 4629819,
+        "sha256": "d2b0eb6f206b9ecccc75714f577c1eeb3a38a067b349c5f69118d0173a5b5db0",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T083",
+      "room": "书房茶室",
+      "number": 83,
+      "source_sha256": "8f74a5d4026ed06dcdee1dc377a351b1ea51baee578a8afaf5dbb4eb592503b7",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T083",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T083.mp4",
+        "width": 2496,
+        "height": 1442,
+        "bytes": 5941473,
+        "sha256": "c84e9da5b55f9a6f2a708912c3fe431f85fea4f2ad2d0cfa5d4a2e572961cfda",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T083",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T083_2K.mp4",
+        "width": 2560,
+        "height": 1472,
+        "duration": 5.166666666666667,
+        "bytes": 10545028,
+        "sha256": "7327c96e82616bfcdde82aaf6af6121d5caca6612b3a2897ad48c2c7c362e846",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T084",
+      "room": "书房茶室",
+      "number": 84,
+      "source_sha256": "054e1f5da3c4f8c7c9b0ea8c685839b62fa14a7c12895224a05c560029107260",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T084",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T084.mp4",
+        "width": 2496,
+        "height": 1036,
+        "bytes": 5294837,
+        "sha256": "e10d670ed86575987a89f3dc1b90888634fb8f925b1532b78b5624292ec8b654",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T084",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T084_2K.mp4",
+        "width": 2560,
+        "height": 1056,
+        "duration": 5.166666666666667,
+        "bytes": 5356607,
+        "sha256": "3f67a117dac349323c74715ee52aefe693ce8ddd1fb1289f636a27db7ec3245f",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T085",
+      "room": "书房茶室",
+      "number": 85,
+      "source_sha256": "6a5ad9dfbcb01d94d45d661fb2ee8aec697a5a6a5ae1bd565fc8de4d01ff3da7",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T085",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T085.mp4",
+        "width": 1404,
+        "height": 2496,
+        "bytes": 17668015,
+        "sha256": "9fa85392f118ae99393987460943bfea5264a2389e0058ac6fe040333e276dd8",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T085",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T085_2K.mp4",
+        "width": 1440,
+        "height": 2560,
+        "duration": 5.166666666666667,
+        "bytes": 14327779,
+        "sha256": "2c4f29996f43d321831e66fa380702f911bc5532b11fb86eb59976c842fe06af",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T086",
+      "room": "书房茶室",
+      "number": 86,
+      "source_sha256": "4e60317893a8c60a4d446bc6a3a9d8c16a643ae4fb571026591a4658f7f582ad",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T086",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T086.mp4",
+        "width": 2000,
+        "height": 1498,
+        "bytes": 3894058,
+        "sha256": "137a4f9dc7c99586d70c8ff6552e34ab3030186eb13e037343e760600629c06b",
+        "pixel_budget": 3000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T086",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T086_2K.mp4",
+        "width": 2560,
+        "height": 1888,
+        "duration": 5.166666666666667,
+        "bytes": 7958756,
+        "sha256": "4cb5c4f447af78d01919dae9bc0f3f61eba8d4624fdfee6deb3c06a04ab4162c",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T087",
+      "room": "书房茶室",
+      "number": 87,
+      "source_sha256": "905eaf3936c5219f0ec0b785a65685bf286be460729e735a5cbee2d26bf54fc3",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T087",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T087.mp4",
+        "width": 2496,
+        "height": 1220,
+        "bytes": 4535474,
+        "sha256": "44f750b8d4ff8b720f10caea6591ce729cac63cdd214d60c09a2a77d845f7f6b",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T087",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T087_2K.mp4",
+        "width": 2560,
+        "height": 1248,
+        "duration": 5.166666666666667,
+        "bytes": 4216612,
+        "sha256": "dc3c3ad5389e09ffb614e948e5f0b5fde7c0b31e953a8284394935090819ed20",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T088",
+      "room": "书房茶室",
+      "number": 88,
+      "source_sha256": "62ada85bfbb922660bab76ce4a314a1ffc52ee06cbddd062595c218d04b7b77e",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T088",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T088.mp4",
+        "width": 2448,
+        "height": 1632,
+        "bytes": 8724613,
+        "sha256": "0a4740c79956fd46a31b21998e42be9bda872f6c1b9dabc7de2aa31770ff1742",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T088",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T088_2K.mp4",
+        "width": 2560,
+        "height": 1696,
+        "duration": 5.166666666666667,
+        "bytes": 8146599,
+        "sha256": "38725db40cc72134ba4219f81ff141b59363e10b7741a661a739a38e932dd77f",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T089",
+      "room": "书房茶室",
+      "number": 89,
+      "source_sha256": "e72df5f40ae9ad164d95993d51388ca91d1020ff68d1658477c285eeb603b5e1",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T089",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T089.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 8296974,
+        "sha256": "8405450c7f7cabec2d481e50a8f15a20faa9c39fae1a4f4972ed27ad94df9582",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T089",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T089_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 10520459,
+        "sha256": "98852cc5bcc5ac363b8bab68152f02d72348fcd57a1b40c49361aa4bee8b719a",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T090",
+      "room": "书房茶室",
+      "number": 90,
+      "source_sha256": "b0d0a601a968fdeb80c910dbe754a7e12c16ddb1ab1eb05e1c75f6c51d8832a9",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T090",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T090.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 6396077,
+        "sha256": "5bdd3ab3f2316b23d6359eaee220878d1e773276dd3c682b539f440fc5a8351c",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T090",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T090_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 7372631,
+        "sha256": "6279853c7908727a9c637cf57ff05d3f7a7b86d0cd34f55435693a7ab20665a5",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T091",
+      "room": "卫生间",
+      "number": 91,
+      "source_sha256": "7fa2b7693b19664386599732a20c9af24e807a80185f55de2cfea243cf465034",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T091",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T091.mp4",
+        "width": 2366,
+        "height": 1690,
+        "bytes": 12784881,
+        "sha256": "4325fde068b54adc6ad75c7c29a680aaaffb60fa09d53ddc82581add3fdc7e73",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T091",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T091_2K.mp4",
+        "width": 2560,
+        "height": 1824,
+        "duration": 5.166666666666667,
+        "bytes": 18987721,
+        "sha256": "09780c5d71b3f8f2c6a0c0b532e36242b96264b24899e85eea02a21fe66bf6cf",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T092",
+      "room": "卫生间",
+      "number": 92,
+      "source_sha256": "4bc268273bf28e8240da8ca058fc52acb558b013a7e49133eaa265fa738cf4b3",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T092",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T092.mp4",
+        "width": 2496,
+        "height": 1288,
+        "bytes": 3442675,
+        "sha256": "86ad1eda5782bc790a6dd238431c4b95aba544fb4a19bb06bd0adced7660bc82",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T092",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T092_2K.mp4",
+        "width": 2560,
+        "height": 1312,
+        "duration": 5.166666666666667,
+        "bytes": 4516436,
+        "sha256": "d60ae0f8811b72dc4ab1275ecbb1ba2c38ba1e6707a0c3d0637d9e9741e11958",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T093",
+      "room": "卫生间",
+      "number": 93,
+      "source_sha256": "bca06b012362038a3439bbbb046609e5c9db34031406a505b2e978e3b80922df",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T093",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T093.mp4",
+        "width": 1404,
+        "height": 2496,
+        "bytes": 7015867,
+        "sha256": "1712e5c160e2166e015f3664fcf6cc493e8d94b97efab2503a10340fdb5f3b54",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T093",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T093_2K.mp4",
+        "width": 1440,
+        "height": 2560,
+        "duration": 5.166666666666667,
+        "bytes": 6364824,
+        "sha256": "2f25196f115b434529e1abecd3fcfa2d2e2c6a83bacc47508bd9dfb466f79d9f",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T094",
+      "room": "卫生间",
+      "number": 94,
+      "source_sha256": "285a3685289b4ef49d260d73331104e4270200f922c4d75eee05afd09a7d5df6",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T094",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T094.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 14061615,
+        "sha256": "2e1aea167084d7b5762ee352d10d313f024e8e33f7dcd1c3fa828a22b53ee7f1",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T094",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T094_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 10005130,
+        "sha256": "7a4f3181dd7a29f2b7af1d355c86a44d2e24a6f4bf599b4470e5109d9cd92707",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T099",
+      "room": "卫生间",
+      "number": 99,
+      "source_sha256": "caa11efad10bc8d8fe33c79970e12c1a152bac52fac061bac5d70b11766586ef",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T099",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T099.mp4",
+        "width": 2308,
+        "height": 1732,
+        "bytes": 4417397,
+        "sha256": "45745a56565966b35e4368f6a9676732a743fbe85b0593c2b30325a5a0acaad3",
+        "pixel_budget": 4000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T099",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T099_2K.mp4",
+        "width": 2560,
+        "height": 1920,
+        "duration": 5.166666666666667,
+        "bytes": 10280370,
+        "sha256": "771825b55e0441f282989c247185e59675c27e7b4227cf46d101781d5c519695",
+        "label": "旧批次 · 11月14日"
+      }
+    },
+    {
+      "id": "T100",
+      "room": "卫生间",
+      "number": 100,
+      "source_sha256": "b77d3002b74e0597b603a6321f76d4df2120c22edd94b5e9daf5ec8823b2bf43",
+      "source_verified": true,
+      "same_number": true,
+      "newer": {
+        "id": "T100",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/1125-dify-v568-400mp-en-20261129/T100.mp4",
+        "width": 1500,
+        "height": 1998,
+        "bytes": 5866264,
+        "sha256": "dde1283776a5088d0e5217005304f7ca0251a5c1efccacca6c54e2a18521e10d",
+        "pixel_budget": 3000000,
+        "label": "新批次 · 11月29日"
+      },
+      "older": {
+        "id": "T100",
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/final2k-full100-videos-20261114/T100_2K.mp4",
+        "width": 1920,
+        "height": 2560,
+        "duration": 5.166666666666667,
+        "bytes": 12174408,
+        "sha256": "ad1768f9f2284b67c88f0f0ca09d29c04ab2b89aa84bdfdf9c54d0d1d7e2a746",
+        "label": "旧批次 · 11月14日"
+      }
+    }
+  ]
+}
