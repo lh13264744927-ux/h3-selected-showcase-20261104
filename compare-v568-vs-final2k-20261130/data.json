@@ -1,5 +1,5 @@
 {
-  "default_case": "T074",
+  "default_case": "T056",
   "source_pages": {
     "newer": "https://lh13264744927-ux.github.io/h3-selected-showcase-20261104/1125-dify-v568-400mp-en-20261129/",
     "older": "https://lh13264744927-ux.github.io/h3-selected-showcase-20261104/final2k-full100-20261114/"
@@ -8,7 +8,7 @@
     "total": 90,
     "paired": 90,
     "newer_only": 0,
-    "api": 4
+    "api": 10
   },
   "items": [
     {
@@ -82,7 +82,8 @@
         "bytes": 9473071,
         "sha256": "8e42771276b2be924786686000f13030ca3048609f8bad37c89ae77eabacb395",
         "pixel_budget": 4000000,
-        "label": "新批次 · 11月29日"
+        "label": "新批次 · 11月29日",
+        "prompt_sha256": "5038833dd69e50e53947faf5c678610336ad2601fa832b140b0bf46993d4ed82"
       },
       "older": {
         "id": "T003",
@@ -93,6 +94,20 @@
         "bytes": 13431059,
         "sha256": "d9f2437676d13e41dc0f45e214294c1c67ecaac15383f40ce318174bd9e1faad",
         "label": "旧批次 · 11月14日"
+      },
+      "api": {
+        "id": "T003",
+        "label": "H3 API",
+        "width": 1920,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "sha256": "9456bbbfc3148147d0b5fc2800ca2281d6da91d4887b43c0711bcf3bb57e3375",
+        "bytes": 2792760,
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/comparison-api-originals-20261130/T003_API.mp4",
+        "seconds": 185.636,
+        "image_role": "reference_image",
+        "same_prompt_as_newer": true,
+        "prompt_sha256": "5038833dd69e50e53947faf5c678610336ad2601fa832b140b0bf46993d4ed82"
       }
     },
     {
@@ -138,7 +153,8 @@
         "bytes": 4424055,
         "sha256": "14388aa52e9a57140eb61ebb854f2502bfd459971406682c6ca8b1441ce7edad",
         "pixel_budget": 4000000,
-        "label": "新批次 · 11月29日"
+        "label": "新批次 · 11月29日",
+        "prompt_sha256": "4d6b9134e8a81efbdf01b148862a2f45f24b255b393728d09177c14a9473d4ca"
       },
       "older": {
         "id": "T006",
@@ -149,6 +165,20 @@
         "bytes": 4936082,
         "sha256": "9abbad2a345e649620021ba63ca1d519f55462101a1ad4884cf9561c0f632280",
         "label": "旧批次 · 11月14日"
+      },
+      "api": {
+        "id": "T006",
+        "label": "H3 API",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "sha256": "e9958d2f002ef56b54b234b66a4c043e00b051b9866878ea575bfd9e4f896f62",
+        "bytes": 2263059,
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/comparison-api-originals-20261130/T006_API.mp4",
+        "seconds": 237.522,
+        "image_role": "reference_image",
+        "same_prompt_as_newer": true,
+        "prompt_sha256": "4d6b9134e8a81efbdf01b148862a2f45f24b255b393728d09177c14a9473d4ca"
       }
     },
     {
@@ -272,7 +302,9 @@
         "bytes": 4057560,
         "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/comparison-api-originals-20261130/T010_API.mp4",
         "seconds": 224.113,
-        "image_role": "first_frame"
+        "image_role": "first_frame",
+        "same_prompt_as_newer": false,
+        "prompt_sha256": null
       }
     },
     {
@@ -368,7 +400,9 @@
         "bytes": 2680258,
         "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/comparison-api-originals-20261130/T013_API.mp4",
         "seconds": 236.648,
-        "image_role": "reference_image"
+        "image_role": "reference_image",
+        "same_prompt_as_newer": false,
+        "prompt_sha256": "9186a7b37a556ca22b59680db40dc6687bcf1406a55ef0fd48a950068e1a99c4"
       }
     },
     {
@@ -554,7 +588,8 @@
         "bytes": 4826145,
         "sha256": "19f4d6173f43b9bb60a0d4e794fcb5a08d81e8e6bf155b56fa14f864f7c70da4",
         "pixel_budget": 4000000,
-        "label": "新批次 · 11月29日"
+        "label": "新批次 · 11月29日",
+        "prompt_sha256": "3bd25b7b4fb2062c4fa3aca1393a1254689afa4eba54440a4ff22dd41cc01a56"
       },
       "older": {
         "id": "T020",
@@ -565,6 +600,20 @@
         "bytes": 6932599,
         "sha256": "fbdd6b2fdc3c83fa4189b7b90b37ec02168f1de818d3c80930b42e539f7389c5",
         "label": "旧批次 · 11月14日"
+      },
+      "api": {
+        "id": "T020",
+        "label": "H3 API",
+        "width": 2560,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "sha256": "780a4b79cd29c3634a375c16ad24021f1e9bf3feb2e796d8191f0f217030edb4",
+        "bytes": 2117440,
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/comparison-api-originals-20261130/T020_API.mp4",
+        "seconds": 227.148,
+        "image_role": "reference_image",
+        "same_prompt_as_newer": true,
+        "prompt_sha256": "3bd25b7b4fb2062c4fa3aca1393a1254689afa4eba54440a4ff22dd41cc01a56"
       }
     },
     {
@@ -688,7 +737,9 @@
         "bytes": 2454710,
         "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/comparison-api-originals-20261130/T024_API.mp4",
         "seconds": 257.732,
-        "image_role": "first_frame"
+        "image_role": "first_frame",
+        "same_prompt_as_newer": false,
+        "prompt_sha256": "fa88b9e201a8825838fe7b81b589030e85d712e41edbb17e9088da40718872ec"
       }
     },
     {
@@ -1378,7 +1429,8 @@
         "bytes": 11867656,
         "sha256": "2919a63357c8a8240da9715652a3020805b57d0583c626ab81d9f774a1f7cc02",
         "pixel_budget": 4000000,
-        "label": "新批次 · 11月29日"
+        "label": "新批次 · 11月29日",
+        "prompt_sha256": "f69ff90a46fadd7a44ca1dbd70c3502d1a3461447759f92c4f341bb1d6762765"
       },
       "older": {
         "id": "T051",
@@ -1389,6 +1441,20 @@
         "bytes": 12101173,
         "sha256": "a09deb99d48fb914df7fef9c1c5e50b3d4c78ea11ad6609cb282b20995e6f45d",
         "label": "旧批次 · 11月14日"
+      },
+      "api": {
+        "id": "T051",
+        "label": "H3 API",
+        "width": 1920,
+        "height": 1440,
+        "duration": 5.166666666666667,
+        "sha256": "58a4032cec9cbb71a6dde0ce67bca9d5610d570e685a0db9422a9ae288dd11a2",
+        "bytes": 3958407,
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/comparison-api-originals-20261130/T051_API.mp4",
+        "seconds": 171.135,
+        "image_role": "reference_image",
+        "same_prompt_as_newer": true,
+        "prompt_sha256": "f69ff90a46fadd7a44ca1dbd70c3502d1a3461447759f92c4f341bb1d6762765"
       }
     },
     {
@@ -1434,7 +1500,8 @@
         "bytes": 4193007,
         "sha256": "745439951af9def88d93d277ed8010ec2206d98d7d4b4ecdb21555ab729301d9",
         "pixel_budget": 4000000,
-        "label": "新批次 · 11月29日"
+        "label": "新批次 · 11月29日",
+        "prompt_sha256": "ff4c592fa509465fc3cccd1139b28852d7012a8fcb0ac634198fb3f3722a5e17"
       },
       "older": {
         "id": "T055",
@@ -1445,6 +1512,20 @@
         "bytes": 6722953,
         "sha256": "e18f7dd52fc0ed666531bbda839ab1e592566734c05f46f75a0c2eaa024ef4e7",
         "label": "旧批次 · 11月14日"
+      },
+      "api": {
+        "id": "T055",
+        "label": "H3 API",
+        "width": 2944,
+        "height": 1248,
+        "duration": 5.166666666666667,
+        "sha256": "698790d8b996e43d54788a39bd08236c6a35fdebba9581241908cd432b371905",
+        "bytes": 2165157,
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/comparison-api-originals-20261130/T055_API.mp4",
+        "seconds": 222.39,
+        "image_role": "reference_image",
+        "same_prompt_as_newer": true,
+        "prompt_sha256": "ff4c592fa509465fc3cccd1139b28852d7012a8fcb0ac634198fb3f3722a5e17"
       }
     },
     {
@@ -1462,7 +1543,8 @@
         "bytes": 8053459,
         "sha256": "3b9d6f3666b240d98858e77b9e6f39724c54bc49e818bdec266e4525427ad819",
         "pixel_budget": 4000000,
-        "label": "新批次 · 11月29日"
+        "label": "新批次 · 11月29日",
+        "prompt_sha256": "b8c7a1e8c811fcc715a5c05fb888538325fa44e3a10b6f48c13aad3275f8dbae"
       },
       "older": {
         "id": "T056",
@@ -1473,6 +1555,20 @@
         "bytes": 7205822,
         "sha256": "062fbfc428d11c58cc1e865dbf2fbddfda2cba5e37876949fc0082734a62e64b",
         "label": "旧批次 · 11月14日"
+      },
+      "api": {
+        "id": "T056",
+        "label": "H3 API",
+        "width": 2944,
+        "height": 1248,
+        "duration": 5.166666666666667,
+        "sha256": "b43e307a2c86de501349411dc16ff3e053c7b79fec1f3e19dab7aaf5af448f70",
+        "bytes": 5589037,
+        "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/comparison-api-originals-20261130/T056_API.mp4",
+        "seconds": 238.427,
+        "image_role": "reference_image",
+        "same_prompt_as_newer": true,
+        "prompt_sha256": "b8c7a1e8c811fcc715a5c05fb888538325fa44e3a10b6f48c13aad3275f8dbae"
       }
     },
     {
@@ -1988,7 +2084,9 @@
         "bytes": 1891890,
         "url": "https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/comparison-api-originals-20261130/T074_API.mp4",
         "seconds": 182.399,
-        "image_role": "reference_image"
+        "image_role": "reference_image",
+        "same_prompt_as_newer": false,
+        "prompt_sha256": "d8c7438e0cfda4121b64cfe15ae97a882fbd7da2ef2bf51a3823cd98291e112f"
       }
     },
     {
