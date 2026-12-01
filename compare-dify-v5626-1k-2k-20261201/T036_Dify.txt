@@ -1,0 +1,23 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Match the reference image's visual style and exact opening composition of the same unoccupied Living room interior. Preserve the original appearance, identities, counts and arrangement of Beige modular sofa in foreground, White organic-shaped coffee table, Round wooden side table, Beige rectangular ottoman, Cream floor-to-ceiling TV cabinet wall, Wall-mounted TV displaying clock, Black-framed glass partition wall, White rug with black diamond pattern, Books and vases in open wall niche, Serving tray with pitcher and glasses, White sheer curtain behind glass partition, White flower bouquet in glass vase on coffee table. At 0.00 seconds, match the reference brightness and shadow detail.
+
+The first frame matches the reference view. Lock the original camera position, angle, height, focal length and framing for the entire shot. Keep the original visible room composition in the original view.
+
+Keep the same physical room throughout the shot. Preserve its visible geometry, boundaries, connections, object shapes and sizes, and spatial layout. Preserve the original surfaces, base colors, textures, seams, and the identities and counts of the visible objects. Keep the space unoccupied. Keep the original display content, layout and brightness unchanged.
+
+White sheer curtain behind glass partition: Keep its original position, opening state, hanging points and window coverage throughout. Only small sections of the existing fabric make a slow, shallow local ripple with slight fabric lag, then ease back and settle. Neighboring folds respond gently at slightly different moments. Do not draw the panel aside, reveal more window, swing or inflate the whole curtain, snap its hem or produce rapid repeated flutter. Preserve the original fabric details (Visible vertical fabric folds and soft drape). Ease to rest by about 80% of the shot and remain still through the end.
+
+White flower bouquet in glass vase on coffee table: Starting at rest, let only a few exposed flower heads or petal edges on the bouquet's outermost surface make a barely perceptible, slow flutter. Let neighboring flowers respond slightly out of sync. Keep the dense inner cluster, leaves, stems, stem bases and original container fixed relative to the room. Maintain the bouquet's overall silhouette, flower count and placement. Let the small local motion settle by about 80% of the shot and stay settled to the end.
+
+Keep the existing artificial light (Recessed ceiling cove lighting) and its visible glow steady on Upper wall and ceiling perimeter within Ceiling edge and upper TV wall. Preserve its original intensity, color and extent.
+
+Keep the existing artificial light (Black track lights on ceiling) and its visible glow steady on TV cabinet facade within Front face of TV wall unit. Preserve its original intensity, color and extent.
+
+Keep the existing artificial light (Internal shelf lighting) and its visible glow steady on Open niche interior within Left open shelving niche. Preserve its original intensity, color and extent.
+
+Keep the reference exposure, ambient fill, shadow detail, white balance and overall contrast consistent throughout the shot. Keep the room equally readable at the first, middle and last frames. Maintain one continuous shot. Keep overall room brightness at the reference level throughout.
+
+overall_soundscape: Subtle natural indoor ambient sounds, no dialogue.
+
+non_diegetic_music: Soft instrumental music throughout, no vocals.
