@@ -1,0 +1,17 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Match the reference image's visual style and exact opening composition of the same unoccupied Modern kitchen interior. Preserve the original appearance, identities, counts and arrangement of Left grey base cabinet unit under sink, Right white lower cabinet run with drawers, Upper right white wall-mounted cabinet, White L-shaped kitchen countertop, Black undermount sink with faucet, Black gas cooktop with cast iron grates, Black angled range hood, Fluted glass partition with black frame, Rear black-framed vertical window. At 0.00 seconds, match the reference brightness and shadow detail.
+
+The first frame matches the reference view. Lock the original camera position, angle, height, focal length and framing for the entire shot. Keep the original visible room composition in the original view.
+
+Keep the same physical room throughout the shot. Preserve its visible geometry, boundaries, connections, object shapes and sizes, and spatial layout. Preserve the original surfaces, base colors, textures, seams, and the identities and counts of the visible objects. Keep the space unoccupied.
+
+From the same original daylight source (Natural light from left window), move only the existing daylight-pattern edges a short distance within the listed areas: Back wall tiles behind sink (Upper middle section of back wall); Countertop surface near sink (Left section of countertop). Keep the same timing and natural projection on each surface, and settle inside the original footprints. Keep the existing light intensity, deepest shadow detail and material texture. Only the narrow edge of the existing pattern changes. Preserve the lit core and all unlit surfaces at their reference brightness, with at most a barely perceptible room-wide difference.
+
+Keep the existing artificial light (Integrated strip light under range hood) and its visible glow steady on Backsplash wall under hood within Wall area directly beneath range hood. Preserve its original intensity, color and extent.
+
+Keep the reference exposure, ambient fill, shadow detail, white balance and overall contrast consistent throughout the shot. Keep the room equally readable at the first, middle and last frames. Maintain one continuous shot. Limit any change in overall room brightness to barely perceptible variation. Keep surface brightness outside the specified local changes at reference levels.
+
+overall_soundscape: Subtle natural indoor ambient sounds, no dialogue.
+
+non_diegetic_music: Soft instrumental music throughout, no vocals.

@@ -1,0 +1,17 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Match the reference image's visual style and exact opening composition of the same unoccupied Actual interior space. Preserve the original appearance, identities, counts and arrangement of Wall-mounted chrome shower system with handheld head and thermostatic mixer, Botanical patterned wallpaper covering the upper wall, Vertical green textured tile wainscoting on the lower wall. At 0.00 seconds, match the reference brightness and shadow detail.
+
+The first frame matches the reference view. Lock the original camera position, angle, height, focal length and framing for the entire shot. Keep the original visible room composition in the original view.
+
+Keep the same physical room throughout the shot. Preserve its visible geometry, boundaries, connections, object shapes and sizes, and spatial layout. Preserve the original surfaces, base colors, textures, seams, and the identities and counts of the visible objects. Keep the space unoccupied.
+
+Keep the existing local lighting unchanged on Botanical wallpaper surface, in the original visible area (Upper wall area). Preserve the original source and material. Do not add or animate a light patch.
+
+Keep the existing local lighting unchanged on Chrome shower fixture surface, in the original visible area (Metallic highlights on shower rail and mixer). Preserve the original source and material. Do not add or animate a light patch.
+
+Keep the reference exposure, ambient fill, shadow detail, white balance and overall contrast consistent throughout the shot. Keep the room equally readable at the first, middle and last frames. Maintain one continuous shot. Keep overall room brightness at the reference level throughout.
+
+overall_soundscape: Subtle natural indoor ambient sounds, no dialogue.
+
+non_diegetic_music: Soft instrumental music throughout, no vocals.

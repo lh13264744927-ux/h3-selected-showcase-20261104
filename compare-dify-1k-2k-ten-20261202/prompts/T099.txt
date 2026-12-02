@@ -1,0 +1,21 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Match the reference image's visual style and exact opening composition of the same unoccupied Actual interior space. Preserve the original appearance, identities, counts and arrangement of Floating marble vanity with ribbed wood drawers, Wall-mounted mirror cabinet with central open shelving, White door on left wall, Wall hooks with hanging towels, White flowers in glass vase on vanity center, Reed diffuser set on counter, Small potted plant in mirror cabinet open shelf, Left undermount sink basin, Right undermount sink basin.
+
+Keep the original camera position, viewing direction, height, focal length and framing stationary. Selected local motions continue naturally. Use the original visible room composition as the original framing reference.
+
+Keep the same physical room: architecture, openings, fixed connections, recesses, furniture shapes, dimensions and scene-relative layout stay rigid. Allow natural perspective, parallax, occlusion and view-dependent reflections; do not replace camera travel with swelling, bending, stretching, rebuilding or flat-image sliding. Preserve original surfaces, base colors, textures and seams. Do not add, duplicate, remove or dissolve people, objects, openings or fabric. Preserve original door and window states except for explicitly selected actions; keep originally bare glazing uncovered. Any existing display keeps its original static content, layout and brightness.
+
+White flowers in glass vase on vanity center: Keep its original plant parts, container, supports and position still.
+
+Small potted plant in mirror cabinet open shelf: Starting at rest, let only a few tips and edges of the existing leaves make two very small, slow local deflections in one brief gentle breeze, the second softer than the first. Neighboring leaf tips respond slightly out of sync and settle. Keep the original container and fixed stem bases at Wall-mounted mirror cabinet with central open shelving, the original container where present, stems, branches, trunk and fixed bases steady. Do not tilt or sway a whole stem, branch, plant crown or container. Remain still through the final quarter; do not restart after settling. Existing reflections and cast shadows remain coherent with the same small leaf motion.
+
+Keep the existing artificial light (Recessed LED strip at ceiling/wall junction) and its visible glow steady on Upper wall surface and mirror cabinet top edge within Top perimeter of the room. Preserve its original intensity, color and extent.
+
+Keep the existing artificial light (Internal lighting within mirror cabinet niches) and its visible glow steady on Inner surfaces of open shelving and items on shelves within Central vertical niche of mirror cabinet. Preserve its original intensity, color and extent.
+
+Keep the reference exposure, white balance, color temperature, overall contrast, ambient fill and material base colors constant from the first frame to the last. Only the selected source-bound local changes may vary their original receiving areas; do not brighten, dim, recolor, pulse or flicker the whole room. Preserve original light color and physical receiving surfaces as their projections change naturally. All unrelated objects and lighting retain their reference state. Maintain one continuous shot through the end.
+
+overall_soundscape: Subtle natural indoor ambient sounds, no dialogue.
+
+non_diegetic_music: Soft instrumental music throughout, no vocals.

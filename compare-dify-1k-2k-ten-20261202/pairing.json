@@ -1,0 +1,272 @@
+[
+  {
+    "tag": "T010",
+    "batch": "v5.6.8",
+    "seed": "2564985060514279",
+    "source_sha256": "1a6f33402f4c18f3538b715f2b59c8179565821d705804e1b190d56d0d80e4da",
+    "prompt_sha256": "b0f79dbc2fefbb4787894c0a5a6c15b6a4698062b580456bf3b3ba1187bc53d4",
+    "jobs": {
+      "1K": {
+        "id": "fe7f13f3-450d-4597-b2f8-8dab3478f055",
+        "video_sha256": "5daae9a62032a8b0b533f85ff3a7208191b9f09e12c80c3132373d9c6938e2f5",
+        "dimensions": [
+          1024,
+          510
+        ],
+        "execution_seconds": 50.993
+      },
+      "2K": {
+        "id": "d7c1a918-9d1c-43a2-a244-452ac055e685",
+        "video_sha256": "817032f1fea90ceec6fa44d67ddae85a27d845538e0f53cfa604a097daf74e37",
+        "dimensions": [
+          2496,
+          1246
+        ],
+        "execution_seconds": 441.26
+      }
+    }
+  },
+  {
+    "tag": "T013",
+    "batch": "v5.6.26",
+    "seed": "8191034462386428",
+    "source_sha256": "d367f0173861f5bf8aade530236dff2345f0ca16a4140b2448b1457ff51ed7fc",
+    "prompt_sha256": "5a32d7027822e7c0fe170d7e64dad7ea6c61286ab93e3b4e78756e8322dfe428",
+    "jobs": {
+      "1K": {
+        "id": "f37cf704-4b63-4f17-b778-1f55a6189646",
+        "video_sha256": "a7477f76f07a539903f2321dea12418c0318f65fdf29c43f0fadc18b103a6cb4",
+        "dimensions": [
+          1024,
+          424
+        ],
+        "execution_seconds": 43.8
+      },
+      "2K": {
+        "id": "b492e477-8009-43fe-861e-adc67c12a7a9",
+        "video_sha256": "7a99729576d1e6bf8427e21c6986831a7a7ea714e2d3e99aa93e372acb64be9d",
+        "dimensions": [
+          2496,
+          1036
+        ],
+        "execution_seconds": 356.611
+      }
+    }
+  },
+  {
+    "tag": "T024",
+    "batch": "v5.6.8",
+    "seed": "4761232951514917",
+    "source_sha256": "edcfa4589e088670bda2a5aac58917229b1042411799736049eeb00a0f0f9589",
+    "prompt_sha256": "0e0eeaceafd8aeeb1e2df147b6aafd8d50b2cddb6314291302fc81701ba8e825",
+    "jobs": {
+      "1K": {
+        "id": "126416e7-7359-4bf2-bf3a-6abf6c83488e",
+        "video_sha256": "68b51fb1145ff2520624726a4d5df74a1677110ec05c9edba9aac8c0b4dd4900",
+        "dimensions": [
+          1024,
+          676
+        ],
+        "execution_seconds": 72.421
+      },
+      "2K": {
+        "id": "eebe24fe-5ebd-4702-806e-4cbb75d2fec5",
+        "video_sha256": "cabe203598a16afdddf817930391478fb19d85cb695f438f46371be9ce98ce85",
+        "dimensions": [
+          2460,
+          1624
+        ],
+        "execution_seconds": 772.468
+      }
+    }
+  },
+  {
+    "tag": "T036",
+    "batch": "v5.6.26",
+    "seed": "6862820497863227",
+    "source_sha256": "1a8b92df13fe70799fbf7a08815aab93ff5bfd61a6d09d510063a0e8ebaa60d8",
+    "prompt_sha256": "cd38d43d3732e58b16c0ccec4ea78e331d3ee14bb883e92fb0d0b78d78058e14",
+    "jobs": {
+      "1K": {
+        "id": "a2d9479d-df28-4334-bd2e-0d6570943c6c",
+        "video_sha256": "d2c99c5536f97fe47e9974f2f9903dee164e99b775f9eb428e5c863362e83176",
+        "dimensions": [
+          1024,
+          576
+        ],
+        "execution_seconds": 59.835
+      },
+      "2K": {
+        "id": "d639f7f7-9cbe-43ba-82b1-c329cde8b328",
+        "video_sha256": "b3ad6ee2c9c7f35d327b27c8bf33e8bd815a81e783b140b867520d91027502f1",
+        "dimensions": [
+          2496,
+          1404
+        ],
+        "execution_seconds": 555.189
+      }
+    }
+  },
+  {
+    "tag": "T046",
+    "batch": "v5.6.8",
+    "seed": "2814381351884406",
+    "source_sha256": "e4f8e6573a23892d0f9eba04615b1027e979f8118dae84990a24cb02a593f387",
+    "prompt_sha256": "52b80d11f0b8e358f287426ee8df97e6642d89298840ad2983a5b88028d234d0",
+    "jobs": {
+      "1K": {
+        "id": "6a20972c-8349-428b-89c9-ec71f5f7f59b",
+        "video_sha256": "7c1075c4509aed95bd44b2bb0517080e806257d82b1ce8bcc79ee94a18d42c70",
+        "dimensions": [
+          1024,
+          576
+        ],
+        "execution_seconds": 60.286
+      },
+      "2K": {
+        "id": "208f7f99-08f8-4e6b-a6ec-f93722675043",
+        "video_sha256": "0114de478519121b2f36aa6711a9f079d6227e7f73b2d6fd97025b93f39c3d2e",
+        "dimensions": [
+          2496,
+          1404
+        ],
+        "execution_seconds": 702.78
+      }
+    }
+  },
+  {
+    "tag": "T056",
+    "batch": "v5.6.26",
+    "seed": "7627481867541262",
+    "source_sha256": "4aa845f10131762f68197c45f643340a33988a269b8285734a9726f8ecfee029",
+    "prompt_sha256": "68443c95a5d5d4299c76e2558fe25f4c77fe8e4ae829bf7c92e3072b54dcd6e7",
+    "jobs": {
+      "1K": {
+        "id": "d6c24572-3c7c-49d6-9415-ee024380eea3",
+        "video_sha256": "7d4657a0f01e9ca43158bbebfeed6c74282b6fb76d801bb645c31f2eab4d71b7",
+        "dimensions": [
+          1024,
+          490
+        ],
+        "execution_seconds": 53.519
+      },
+      "2K": {
+        "id": "f73aceb2-cd92-4ff5-aa61-eb8d07e9ec35",
+        "video_sha256": "123886232b80bf04839ad18220dca960df53b1d30290fd4559be206831156358",
+        "dimensions": [
+          2496,
+          1196
+        ],
+        "execution_seconds": 445.611
+      }
+    }
+  },
+  {
+    "tag": "T072",
+    "batch": "v5.6.26",
+    "seed": "1641260858156648",
+    "source_sha256": "c7f5cc78f487a840b86629ed1c39837a64314325654ae7e8a702da5e64e10fba",
+    "prompt_sha256": "eb44afbbe20cdcf626e58a2ee55803bfac2878d8fee7cae823a854868177a4ea",
+    "jobs": {
+      "1K": {
+        "id": "878b2c71-f7db-4d48-888c-ef2b9158de33",
+        "video_sha256": "5b0ae06e488365c3660fc11295a9ff0731f35674a2dd38f4c63218eeff283056",
+        "dimensions": [
+          1024,
+          536
+        ],
+        "execution_seconds": 53.386
+      },
+      "2K": {
+        "id": "25d6a97a-6fe5-4bba-bf5f-0e5779028f93",
+        "video_sha256": "b9f82579a7a19e4d1da91c0fef3adab3d68f432a279b9c06063379b3a4b4f996",
+        "dimensions": [
+          2496,
+          1308
+        ],
+        "execution_seconds": 497.566
+      }
+    }
+  },
+  {
+    "tag": "T074",
+    "batch": "v5.6.8",
+    "seed": "2038241635405433",
+    "source_sha256": "e30a0bc90ee21b6a25c0835b8ad7ba87a77ddca2ad3f718fdc0b85f1dfb58089",
+    "prompt_sha256": "a4a173d7bed15078f7aad6e3d5bb4a359fb69b6bb4f6a91c17a8c6d644de3721",
+    "jobs": {
+      "1K": {
+        "id": "87397bc0-907b-495a-b861-bb77479008b2",
+        "video_sha256": "26b51311153d9c91c33cad23db09137ef81218a75df396bd2d548edf139d9589",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "execution_seconds": 77.782
+      },
+      "2K": {
+        "id": "351dd846-4b79-4f69-bc42-81434c932142",
+        "video_sha256": "6b85421ed087c4fae1955a86625e3b23e0ae1e85456498268c4d58f8f43d531f",
+        "dimensions": [
+          2308,
+          1732
+        ],
+        "execution_seconds": 651.468
+      }
+    }
+  },
+  {
+    "tag": "T093",
+    "batch": "v5.6.26",
+    "seed": "5488221496527293",
+    "source_sha256": "bca06b012362038a3439bbbb046609e5c9db34031406a505b2e978e3b80922df",
+    "prompt_sha256": "179915b0c6e9720f299dbd2441296f9bf08025d5c02eb18e11960392584dbfa3",
+    "jobs": {
+      "1K": {
+        "id": "65a1b65b-6dcd-47a9-a42f-86a2fad903e3",
+        "video_sha256": "e7f5f13b0aa862a86b99073b6b84fbedbe4daddf6776407f63a345b729fea8e5",
+        "dimensions": [
+          576,
+          1024
+        ],
+        "execution_seconds": 58.002
+      },
+      "2K": {
+        "id": "b83becf4-0150-4b87-bc20-42be20cca257",
+        "video_sha256": "23ff29b24b7a6bcddec91eb2c99ad4449eed06e1eab7fe14ef4eac49d2b9114b",
+        "dimensions": [
+          1404,
+          2496
+        ],
+        "execution_seconds": 528.337
+      }
+    }
+  },
+  {
+    "tag": "T099",
+    "batch": "v5.6.8",
+    "seed": "4989796318461276",
+    "source_sha256": "caa11efad10bc8d8fe33c79970e12c1a152bac52fac061bac5d70b11766586ef",
+    "prompt_sha256": "37940bfd2c6f3376ceb50664d4adf6460ac9a0aa2f9353766570a348f1a34f48",
+    "jobs": {
+      "1K": {
+        "id": "8f88301d-1b1d-4b29-b1bf-f336d51d4c9b",
+        "video_sha256": "a6fc92813d9afcae721ec33387af9037bab40e09c8d47dccb10bf6f433f7b006",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "execution_seconds": 80.032
+      },
+      "2K": {
+        "id": "2cbbbf69-810d-47a0-8631-85b9c8a6b88f",
+        "video_sha256": "0487012a60f46a28becd13b3560e1e4c9fd35fe41297406b91b350d239958562",
+        "dimensions": [
+          2308,
+          1732
+        ],
+        "execution_seconds": 653.934
+      }
+    }
+  }
+]

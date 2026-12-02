@@ -1,0 +1,21 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Match the reference image's visual style and exact opening composition of the same unoccupied Actual interior space. Preserve the original appearance, identities, counts and arrangement of Orange tufted sofa in living area, Oval wooden coffee table with metal legs, Rectangular dining table with stone top, Beige upholstered dining chair (foreground left), Beige upholstered dining chair (foreground right), Wooden wall cabinet and sideboard unit, Long wooden window bench under the right window, Tall open wooden bookshelf, Large glass sliding partition with marble-pattern panels, Large horizontal window on the right wall, White petal-shaped pendant chandelier, Light grey textured area rug, Two framed abstract art prints, White sheer curtain at right window, Dried branch arrangement in black vase on dining table, Small green potted plant on coffee table, Small green plant in vase on back cabinet. At 0.00 seconds, match the reference brightness and shadow detail.
+
+The first frame matches the reference view. Lock the original camera position, angle, height, focal length and framing for the entire shot. Keep the original visible room composition in the original view.
+
+Keep the same physical room throughout the shot. Preserve its visible geometry, boundaries, connections, object shapes and sizes, and spatial layout. Preserve the original surfaces, base colors, textures, seams, and the identities and counts of the visible objects. Keep the space unoccupied.
+
+White sheer curtain at right window: Keep its original position, opening state, hanging points and window coverage throughout. Only small sections of the existing fabric make a slow, shallow local ripple with slight fabric lag, then ease back and settle. Neighboring folds respond gently at slightly different moments. Do not draw the panel aside, reveal more window, swing or inflate the whole curtain, snap its hem or produce rapid repeated flutter. Preserve the original fabric details (Soft vertical folds and lightweight fabric texture). Ease to rest by about 80% of the shot and remain still through the end.
+
+Dried branch arrangement in black vase on dining table: Keep its original plant parts, container, supports and position still.
+
+Small green potted plant on coffee table: Starting at rest, let only a few tips and edges of the existing leaves make two very small, slow local deflections, the second softer than the first. Neighboring leaf tips respond slightly out of sync and settle. Keep the original container and fixed stem bases at Oval wooden coffee table with metal legs, the original container where present, stems, branches, trunk and fixed bases steady. Do not tilt or sway a whole stem, branch, plant crown or container. Remain still through the final quarter; do not restart after settling. Existing reflections and cast shadows remain coherent with the same small leaf motion.
+
+Small green plant in vase on back cabinet: Starting at rest, let only a few tips and edges of the existing leaves make two very small, slow local deflections, the second softer than the first. Neighboring leaf tips respond slightly out of sync and settle. Keep the original container and fixed stem bases at Wooden wall cabinet and sideboard unit, the original container where present, stems, branches, trunk and fixed bases steady. Do not tilt or sway a whole stem, branch, plant crown or container. Remain still through the final quarter; do not restart after settling. Existing reflections and cast shadows remain coherent with the same small leaf motion.
+
+Keep the reference exposure, ambient fill, shadow detail, white balance and overall contrast consistent throughout the shot. Keep the room equally readable at the first, middle and last frames. Maintain one continuous shot. Keep overall room brightness at the reference level throughout.
+
+overall_soundscape: Subtle natural indoor ambient sounds, no dialogue.
+
+non_diegetic_music: Soft instrumental music throughout, no vocals.
