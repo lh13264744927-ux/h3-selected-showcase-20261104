@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>升镜 · 片尾边缘换图测试</title>
+<style>
+    * { box-sizing: border-box; }
+    body { max-width: 1560px; margin: 0 auto; padding: 24px; font: 15px/1.55 system-ui, sans-serif; color: #202a26; background: #f5f4ef; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 20px; }
+    h3 { font-size: 15px; margin-bottom: 8px; }
+    a { color: #245749; }
+    nav, .play { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    nav { margin-top: 12px; }
+    .intro { display: grid; grid-template-columns: minmax(0, 230px) 1fr; gap: 18px; margin-bottom: 18px; align-items: center; }
+    img, video { display: block; width: 100%; aspect-ratio: 1024 / 818; object-fit: contain; background: #202522; border-radius: 7px; }
+    section { border-top: 1px solid #c7cfca; padding: 16px 0 24px; }
+    header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 10px; align-items: start; }
+    article { padding: 10px; background: #fff; border-radius: 9px; }
+    article p { font-size: 13px; margin-top: 4px; }
+    .observation { min-height: 2.5em; color: #214b3e; }
+    .muted, [role=status] { color: #505c55; }
+    button { font: inherit; padding: 6px 12px; background: white; border: 1px solid #a7b5ae; border-radius: 6px; color: #244439; cursor: pointer; }
+    details { margin-top: 6px; }
+    summary { cursor: pointer; color: #245749; }
+    dt { font-weight: bold; }
+    dd { margin: 0 0 10px; font-size: 13px; overflow-wrap: anywhere; }
+    @media (max-width: 1080px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { body { padding: 14px; } .grid, .intro { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body><main>
+<h1>升镜 · 片尾边缘换图测试</h1>
+<p>两张原图各生成二、三档，每条使用新 seed。原一档为历史成片。</p>
+<nav aria-label="看板导航">
+<a href="#T001">T001</a><a href="#T025">T025</a><a href="md-171f4c45bbbc285c.html">测试记录</a>
+</nav>
+
+<section id="T001" data-player>
+  <header>
+    <h2>T001</h2>
+    <div class="play"><button type="button">同步播放</button><span role="status"></span></div>
+  </header>
+  <div class="grid" style="--columns: 4"><article><h3>原图</h3>
+<img src="jpg-88534661160c6edd.jpg" style="aspect-ratio:1024/682" alt="T001 原图">
+<p>两档都明显升高，三档幅度更大。二档已裁到一部分前景家具，三档起步较慢。</p>
+<p><a href="jpg-2991ef774f62c9a4.jpg">同时间抽帧</a></p></article>
+<article>
+  <h3>原一档 · 历史对照</h3>
+  <video src="https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/camera-movement-comparison-20261218/mp4-2175c80af8069849.mp4" style="aspect-ratio:1024/682" controls muted playsinline loop preload="none"></video>
+  <p>纵向位移 1.92% 画高 · 四段 24.4% / 24.3% / 24.5% / 26.9%</p>
+  <p class="muted">Seed 237901542800532</p>
+  <details><summary>实际提示词</summary>
+  <dl><dt>运镜</dt><dd>Pedestal Up a short distance at a very slow, even pace. Keep the initial orientation and focal length. Move smoothly from the opening through the last frame with real parallax, without reversal or digital zoom.</dd>
+  <dt>窗帘</dt><dd>At the tall left window frame with vertical mullions, only one visible lower fold of the heavy curtain near the white armchair ripples very gently once in place, within the curtain&#x27;s existing outline. At the tall left window frame with vertical mullions, the sheer curtain stays still.</dd>
+  <dt>光影</dt><dd>Preserve the rigid relief, continuous edges and original surface attachment of vertical LED light strips on walls. Match the reference lighting at the first frame. After the first frame, let the existing daylight on the patterned area rug in the main living room with double height ceiling (central area in front of the sofa) gradually become more visible. Match the reference lighting at the first frame. After the first frame, let the existing daylight on the beige sectional sofa in the main living room with double height ceiling (left armrest and adjacent seat cushion) gradually become more visible. Let each specified daylight area brighten gently and spread slightly within its own bounds. Maintain the reference exposure, brightness, contrast, white balance, ambient fill, artificial lighting and readable shadow detail from the first frame through the final frame. End on a fully visible image at the reference exposure. Confine the specified daylight change to its receiving surfaces and keep all other areas at their reference light levels.</dd></dl>
+  <a href="txt-eeefecf84f7af1c2.txt">完整提示词</a> · </details>
+</article>
+<article>
+  <h3>二档 · 要求保留茶几</h3>
+  <video src="https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/camera-movement-comparison-20261218/mp4-933baea25ae46b48.mp4" style="aspect-ratio:1024/682" controls muted playsinline loop preload="none"></video>
+  <p>纵向位移 14.41% 画高 · 四段 25.3% / 25.3% / 24.7% / 24.7%</p>
+  <p class="muted">Seed 1912769917919451</p>
+  <details><summary>实际提示词</summary>
+  <dl><dt>运镜</dt><dd>Pedestal Up in one continuous shot from the reference wide composition. Translate the camera straight upward at a steady rate with fixed focal length and viewing direction. By the final frame, reach a slightly higher wide viewpoint. The foreground round coffee table sits slightly lower against the staircase, more of its tabletop is visible, and the entire table and sectional sofa remain in frame. Continue the upward movement through the final frame.</dd>
+  <dt>窗帘</dt><dd>At the tall left window frame with vertical mullions, only one visible lower fold of the heavy curtain near the white armchair ripples very gently once in place, within the curtain&#x27;s existing outline. At the tall left window frame with vertical mullions, the sheer curtain stays still.</dd>
+  <dt>光影</dt><dd>Preserve the rigid relief, continuous edges and original surface attachment of vertical LED light strips on walls. Match the reference lighting at the first frame. After the first frame, let the existing daylight on the patterned area rug in the main living room with double height ceiling (central area in front of the sofa) gradually become more visible. Match the reference lighting at the first frame. After the first frame, let the existing daylight on the beige sectional sofa in the main living room with double height ceiling (left armrest and adjacent seat cushion) gradually become more visible. Let each specified daylight area brighten gently and spread slightly within its own bounds. Maintain the reference exposure, brightness, contrast, white balance, ambient fill, artificial lighting and readable shadow detail from the first frame through the final frame. End on a fully visible image at the reference exposure. Confine the specified daylight change to its receiving surfaces and keep all other areas at their reference light levels.</dd></dl>
+  <a href="txt-a4ce3d29bd221638.txt">完整提示词</a> · <a href="jpg-d75fbc848fce790b.jpg">尾帧</a></details>
+</article>
+<article>
+  <h3>三档 · 要求下缘裁到茶几</h3>
+  <video src="https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/camera-movement-comparison-20261218/mp4-3ed45a3c2ef654a5.mp4" style="aspect-ratio:1024/682" controls muted playsinline loop preload="none"></video>
+  <p>纵向位移 19.14% 画高 · 四段 14.3% / 31.4% / 32.3% / 22.0%</p>
+  <p class="muted">Seed 8381330268452008</p>
+  <details><summary>实际提示词</summary>
+  <dl><dt>运镜</dt><dd>Pedestal Up in one continuous shot from the reference wide composition. Translate the camera straight upward at a steady rate with fixed focal length and viewing direction. By the final frame, reach a distinctly higher wide viewpoint. The foreground round coffee table and seating shift substantially downward against the staircase, and more of the sectional sofa&#x27;s seat surface becomes visible. The near edge of the coffee table gradually reaches and is cropped by the bottom frame edge. Continue the upward movement through the final frame.</dd>
+  <dt>窗帘</dt><dd>At the tall left window frame with vertical mullions, only one visible lower fold of the heavy curtain near the white armchair ripples very gently once in place, within the curtain&#x27;s existing outline. At the tall left window frame with vertical mullions, the sheer curtain stays still.</dd>
+  <dt>光影</dt><dd>Preserve the rigid relief, continuous edges and original surface attachment of vertical LED light strips on walls. Match the reference lighting at the first frame. After the first frame, let the existing daylight on the patterned area rug in the main living room with double height ceiling (central area in front of the sofa) gradually become more visible. Match the reference lighting at the first frame. After the first frame, let the existing daylight on the beige sectional sofa in the main living room with double height ceiling (left armrest and adjacent seat cushion) gradually become more visible. Let each specified daylight area brighten gently and spread slightly within its own bounds. Maintain the reference exposure, brightness, contrast, white balance, ambient fill, artificial lighting and readable shadow detail from the first frame through the final frame. End on a fully visible image at the reference exposure. Confine the specified daylight change to its receiving surfaces and keep all other areas at their reference light levels.</dd></dl>
+  <a href="txt-2a5096be4a9431df.txt">完整提示词</a> · <a href="jpg-2f029eb20de4b555.jpg">尾帧</a></details>
+</article></div>
+</section>
+<section id="T025" data-player>
+  <header>
+    <h2>T025</h2>
+    <div class="play"><button type="button">同步播放</button><span role="status"></span></div>
+  </header>
+  <div class="grid" style="--columns: 4"><article><h3>原图</h3>
+<img src="jpg-3c6b052dab633d00.jpg" style="aspect-ratio:1024/1024" alt="T025 原图">
+<p>二、三档尾帧都裁到茶几近边。三档比二档多约 19% 的纵向位移，最后一段明显放缓。</p>
+<p><a href="jpg-2979eb472aa539e0.jpg">同时间抽帧</a></p></article>
+<article>
+  <h3>原一档 · 历史对照</h3>
+  <video src="https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/camera-movement-comparison-20261218/mp4-2463624dbbe7cb9c.mp4" style="aspect-ratio:1024/1024" controls muted playsinline loop preload="none"></video>
+  <p>纵向位移 4.17% 画高 · 四段 23.1% / 25.0% / 25.0% / 26.9%</p>
+  <p class="muted">Seed 4696670627300900</p>
+  <details><summary>实际提示词</summary>
+  <dl><dt>运镜</dt><dd>Pedestal Up a short distance at a very slow, even pace. Keep the initial orientation and focal length. Move smoothly from the opening through the last frame with real parallax, without reversal or digital zoom.</dd>
+  <dt>窗帘</dt><dd>At the tall multi-pane window on left wall, the two panels of the sheer curtain slide outward from the center along the original track toward opposite sides at a natural pace.</dd>
+  <dt>光影</dt><dd>Match the reference lighting at the first frame. After the first frame, let the existing daylight on the white lattice wall panel in the main living room with high ceiling (upper section around the framed poster) gradually become more visible. Let the light brighten gently and spread a little within that same small area. Match the reference lighting at the first frame. After the first frame, make a subtle change to the existing shadow on the textured area rug in the main living room with high ceiling (area in front of the left armchair and side table). Let the existing shadow soften slightly around its outer edge in that same area, with a gradual transition from daylight into shade. Keep the shadow anchored to the reference surface. Maintain the reference exposure, brightness, contrast, white balance, ambient fill, artificial lighting and readable shadow detail from the first frame through the final frame. End on a fully visible image at the reference exposure. Confine the specified daylight change to its receiving surfaces and keep all other areas at their reference light levels.</dd></dl>
+  <a href="txt-16c729d869874a0a.txt">完整提示词</a> · </details>
+</article>
+<article>
+  <h3>二档 · 要求保留茶几</h3>
+  <video src="https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/camera-movement-comparison-20261218/mp4-920ba8cf17d71d10.mp4" style="aspect-ratio:1024/1024" controls muted playsinline loop preload="none"></video>
+  <p>纵向位移 7.27% 画高 · 四段 19.6% / 27.8% / 26.7% / 25.9%</p>
+  <p class="muted">Seed 5555446161597612</p>
+  <details><summary>实际提示词</summary>
+  <dl><dt>运镜</dt><dd>Pedestal Up in one continuous shot from the reference wide composition. Translate the camera straight upward at a steady rate with fixed focal length and viewing direction. By the final frame, reach a slightly higher wide viewpoint. The foreground square coffee table sits slightly lower against the rear bookshelf, more of its tabletop is visible, and the entire table and sofa in front of the bookshelf remain in frame. Continue the upward movement through the final frame.</dd>
+  <dt>窗帘</dt><dd>At the tall multi-pane window on left wall, the two panels of the sheer curtain slide outward from the center along the original track toward opposite sides at a natural pace.</dd>
+  <dt>光影</dt><dd>Match the reference lighting at the first frame. After the first frame, let the existing daylight on the white lattice wall panel in the main living room with high ceiling (upper section around the framed poster) gradually become more visible. Let the light brighten gently and spread a little within that same small area. Match the reference lighting at the first frame. After the first frame, make a subtle change to the existing shadow on the textured area rug in the main living room with high ceiling (area in front of the left armchair and side table). Let the existing shadow soften slightly around its outer edge in that same area, with a gradual transition from daylight into shade. Keep the shadow anchored to the reference surface. Maintain the reference exposure, brightness, contrast, white balance, ambient fill, artificial lighting and readable shadow detail from the first frame through the final frame. End on a fully visible image at the reference exposure. Confine the specified daylight change to its receiving surfaces and keep all other areas at their reference light levels.</dd></dl>
+  <a href="txt-32b3fb94d8c4cf08.txt">完整提示词</a> · <a href="jpg-7593db3b5d3e946a.jpg">尾帧</a></details>
+</article>
+<article>
+  <h3>三档 · 要求下缘裁到茶几</h3>
+  <video src="https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/camera-movement-comparison-20261218/mp4-ae4cb3a82b351a68.mp4" style="aspect-ratio:1024/1024" controls muted playsinline loop preload="none"></video>
+  <p>纵向位移 8.64% 画高 · 四段 18.4% / 37.5% / 34.2% / 9.8%</p>
+  <p class="muted">Seed 2229090204973482</p>
+  <details><summary>实际提示词</summary>
+  <dl><dt>运镜</dt><dd>Pedestal Up in one continuous shot from the reference wide composition. Translate the camera straight upward at a steady rate with fixed focal length and viewing direction. By the final frame, reach a distinctly higher wide viewpoint. The foreground square coffee table and seating shift substantially downward against the rear bookshelf, and more of the sofa in front of the bookshelf&#x27;s seat surface becomes visible. The near edge of the coffee table gradually reaches and is cropped by the bottom frame edge. Continue the upward movement through the final frame.</dd>
+  <dt>窗帘</dt><dd>At the tall multi-pane window on left wall, the two panels of the sheer curtain slide outward from the center along the original track toward opposite sides at a natural pace.</dd>
+  <dt>光影</dt><dd>Match the reference lighting at the first frame. After the first frame, let the existing daylight on the white lattice wall panel in the main living room with high ceiling (upper section around the framed poster) gradually become more visible. Let the light brighten gently and spread a little within that same small area. Match the reference lighting at the first frame. After the first frame, make a subtle change to the existing shadow on the textured area rug in the main living room with high ceiling (area in front of the left armchair and side table). Let the existing shadow soften slightly around its outer edge in that same area, with a gradual transition from daylight into shade. Keep the shadow anchored to the reference surface. Maintain the reference exposure, brightness, contrast, white balance, ambient fill, artificial lighting and readable shadow detail from the first frame through the final frame. End on a fully visible image at the reference exposure. Confine the specified daylight change to its receiving surfaces and keep all other areas at their reference light levels.</dd></dl>
+  <a href="txt-be7df7ebbdfa6b39.txt">完整提示词</a> · <a href="jpg-ba71c2d05d5e8ca7.jpg">尾帧</a></details>
+</article></div>
+</section>
+</main>
+<script>const readyTimeout = 8000;
+
+function waitForFrame(video) {
+  return new Promise((resolve, reject) => {
+    const clean = () => {
+      clearTimeout(timer);
+      video.removeEventListener("loadeddata", finish);
+      video.removeEventListener("seeked", finish);
+      video.removeEventListener("error", fail);
+    };
+    const finish = () => {
+      if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || video.seeking) return;
+      clean();
+      resolve();
+    };
+    const fail = () => {
+      clean();
+      reject(new Error("视频读取失败"));
+    };
+    const timer = setTimeout(fail, readyTimeout);
+    video.addEventListener("loadeddata", finish);
+    video.addEventListener("seeked", finish);
+    video.addEventListener("error", fail);
+    if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+      video.preload = "auto";
+      video.load();
+    }
+    video.currentTime = 0;
+    if (video.error) fail();
+    else finish();
+  });
+}
+
+for (const section of document.querySelectorAll("[data-player]")) {
+  const button = section.querySelector("button");
+  const status = section.querySelector("[role=status]");
+  const videos = [...section.querySelectorAll("video")];
+  button.addEventListener("click", async () => {
+    if (videos.some(video => !video.paused)) {
+      videos.forEach(video => video.pause());
+      button.textContent = "同步播放";
+      status.textContent = "";
+      return;
+    }
+    document.querySelectorAll("video").forEach(video => video.pause());
+    document.querySelectorAll("[data-player] button").forEach(control => {
+      if (!control.disabled) control.textContent = "同步播放";
+    });
+    button.disabled = true;
+    status.textContent = "准备播放…";
+    try {
+      await Promise.all(videos.map(waitForFrame));
+      const results = await Promise.allSettled(videos.map(video => video.play()));
+      if (results.some(result => result.status === "rejected")) {
+        throw new Error("部分视频无法播放");
+      }
+      button.textContent = "同步暂停";
+      status.textContent = "";
+    } catch {
+      videos.forEach(video => video.pause());
+      status.textContent = "视频准备失败，请重试或使用单条播放按钮。";
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+</script>
+</body>
+</html>
