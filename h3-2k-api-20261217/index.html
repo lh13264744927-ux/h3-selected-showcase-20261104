@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H3 2K API 批量看板</title>
+<style>
+:root { color-scheme: dark; --bg:#0b1117; --panel:#121b24; --line:rgba(255,255,255,.12); --text:#edf3f7; --muted:#9aabb8; --accent:#79d4c0; --accent2:#8ba4ff; --danger:#f28b8b; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; color:var(--text); background:radial-gradient(circle at 15% -10%,rgba(139,164,255,.18),transparent 34rem),var(--bg); font-family:Inter,"Microsoft YaHei","PingFang SC",system-ui,sans-serif; }
+button,input { font:inherit; }
+.shell { max-width:1280px; margin:auto; padding:28px 24px 48px; }
+.header { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:18px; }
+.eyebrow { color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.16em; }
+h1 { margin:8px 0 6px; font-size:clamp(26px,4vw,44px); letter-spacing:-.035em; }
+.subtitle,.source { color:var(--muted); font-size:13px; line-height:1.65; }
+.source { text-align:right; }
+.progress { display:flex; align-items:center; gap:14px; margin:20px 0 14px; }
+.progress-track { flex:1; height:8px; overflow:hidden; border-radius:999px; background:#202d38; }
+.progress-bar { width:0; height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .2s ease; }
+.progress-label { min-width:110px; color:var(--muted); font:12px IBM Plex Mono,Consolas,monospace; text-align:right; }
+.viewer { overflow:hidden; background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025)); border:1px solid var(--line); border-radius:20px; box-shadow:0 18px 48px rgba(0,0,0,.25); }
+.media { position:relative; aspect-ratio:16/9; background:#080f14; }
+.media video { display:block; width:100%; height:100%; object-fit:contain; background:#080f14; }
+.failed { display:grid; place-items:center; height:100%; padding:30px; text-align:center; }
+.failed strong { display:block; margin-bottom:8px; color:var(--danger); font-size:30px; }
+.failed span { color:#f6c1c1; font-size:14px; }
+.badge { position:absolute; left:14px; top:14px; z-index:2; padding:6px 10px; border-radius:999px; background:rgba(11,17,23,.84); font-size:12px; font-weight:700; }
+.badge.success { color:var(--accent); }.badge.failure { color:var(--danger); }
+.task-number { position:absolute; right:14px; top:14px; z-index:2; padding:6px 10px; border-radius:999px; background:rgba(11,17,23,.78); font:700 12px IBM Plex Mono,Consolas,monospace; }
+.info { padding:20px 22px 22px; }
+.task-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+.task-title { font-size:24px; font-weight:750; }.model { color:var(--muted); font-size:12px; }
+.time { margin-top:6px; color:var(--muted); font-size:13px; }
+.meta { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 18px; margin-top:18px; }
+.meta-row { min-width:0; display:grid; grid-template-columns:78px minmax(0,1fr); gap:10px; font-size:12px; line-height:1.5; }
+.meta-label { color:var(--muted); }.meta-value { min-width:0; overflow:hidden; color:#cbd7df; font-family:IBM Plex Mono,Consolas,monospace; text-overflow:ellipsis; white-space:nowrap; }.reason { color:#f6c1c1; font-family:inherit; white-space:normal; }
+.review { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:22px; padding-top:18px; border-top:1px solid var(--line); }
+.review input { flex:1 1 360px; min-width:220px; height:44px; color:var(--text); background:#0e171f; border:1px solid var(--line); border-radius:10px; padding:0 13px; outline:none; }
+.review input:focus { border-color:var(--accent2); box-shadow:0 0 0 3px rgba(139,164,255,.14); }
+button { min-height:44px; padding:0 16px; border:1px solid var(--line); border-radius:10px; color:var(--text); background:#1a2732; cursor:pointer; }
+button:hover:not(:disabled) { border-color:rgba(121,212,192,.7); background:#213442; } button:disabled { cursor:not-allowed; opacity:.42; }
+button.primary { color:#071417; border-color:transparent; background:var(--accent); font-weight:750; }
+button.primary:hover:not(:disabled) { background:#9de4d5; }
+button.secondary { color:var(--accent2); }
+.save-state { width:100%; min-height:18px; color:var(--muted); font-size:12px; }
+.footer { margin-top:16px; color:var(--muted); font-size:12px; line-height:1.6; }
+@media (max-width:760px) { .shell { padding:20px 14px 36px; }.header { align-items:flex-start; flex-direction:column; }.source { text-align:left; }.meta { grid-template-columns:1fr; }.task-title { font-size:21px; }.review { align-items:stretch; }.review input { flex-basis:100%; } }
+.summary { display:grid; justify-items:end; gap:8px; }
+.comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--line); }
+.media-label { padding:10px 14px; color:var(--text); background:var(--panel); font-size:13px; }
+.reference { width:100%; aspect-ratio:16/9; background:#080f14; }
+.reference img { display:block; width:100%; height:100%; object-fit:contain; }
+#promptDetails { margin-top:14px; color:var(--muted); font-size:13px; }
+#promptDetails summary { cursor:pointer; color:var(--accent2); }
+#promptText { line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere; }
+@media (max-width:640px) { .summary { justify-items:start; }.comparison { grid-template-columns:1fr; } }
+
+[hidden], .overview-mode .single-view { display:none !important; }
+.mode-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
+.overview { margin-top:24px; }
+.overview-head { display:flex; flex-wrap:wrap; gap:12px 24px; align-items:end; justify-content:space-between; margin-bottom:18px; }
+.overview-head h2 { margin:0 0 5px; font-size:23px; }
+.overview-head p { margin:0; font-size:13px; color:var(--muted); }
+.overview-search { display:grid; gap:5px; color:var(--muted); font-size:13px; width:min(100%,340px); }
+.overview-search input { min-width:0; min-height:38px; padding:7px 12px; background:#0e171f; color:var(--text); border:1px solid var(--line); border-radius:8px; }
+.overview-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+.review-card { min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.review-card header, .review-copy { padding:12px 14px; }
+.review-card h3 { margin:0; font-size:16px; }
+.review-file { margin:4px 0 0; color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
+.review-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--line); }
+.review-pair figure { margin:0; min-width:0; }
+.review-pair figcaption { padding:6px 10px; background:#17222c; color:var(--text); font-size:12px; }
+.review-slot { display:grid; place-items:center; aspect-ratio:16 / 9; background:#080f14; position:relative; }
+.review-slot > img, .review-slot > video { display:block; width:100%; height:100%; position:absolute; inset:0; object-fit:contain; }
+.poster-button { position:absolute; inset:0; padding:0; border:0; border-radius:0; background:transparent; }
+.poster-button img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.poster-button:hover:not(:disabled) { background:transparent; }
+.poster-button:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
+.play-text { position:relative; display:inline-block; padding:6px 11px; background:#101a22ee; border:1px solid #9aabb8; border-radius:6px; color:white; font-size:12px; }
+.poster-button:hover .play-text { color:#152924; background:var(--accent); }
+.media-unavailable { padding:8px; color:#f6c1c1; text-align:center; font-size:12px; }
+.review-copy .label { color:var(--muted); font-size:12px; }
+.review-copy p { margin:5px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.55; font-size:14px; }
+.overview-empty { color:var(--muted); margin:0; padding:16px 0; }
+@media (max-width:920px) { .overview-list { grid-template-columns:1fr; } }
+@media (max-width:640px) { .mode-actions { justify-content:flex-start; } }
+
+.overview-filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
+.overview-filters button { min-height:37px; padding:6px 12px; }
+.overview-filters button[aria-pressed="true"] { border-color:var(--accent); background:#18352f; color:#c9fff3; }
+.overview-filter-count { font-variant-numeric:tabular-nums; margin-left:5px; }
+.review-card-head { display:flex; gap:10px 14px; justify-content:space-between; align-items:start; }
+.review-card-head > div { min-width:0; }
+.review-state { display:inline-block; padding:4px 8px; border-radius:6px; font-size:12px; font-weight:600; white-space:nowrap; }
+.review-state.pass { color:#a2f7ca; background:#14332c; }
+.review-state.issue { color:#ffb6b6; background:#3c2328; }
+.review-state.pending { color:#e5cb97; background:#332f24; }
+.review-copy p.blank-review { color:var(--muted); }
+.review-actions { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; }
+.review-actions label { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:12px; }
+.review-actions select, .review-actions button { min-height:34px; border-radius:8px; padding:5px 9px; font:inherit; color:var(--text); background:#17232d; border:1px solid var(--line); }
+.review-actions button { color:var(--accent2); font-size:12px; }
+
+
+.card-prompt { margin:0 14px 2px; border-top:1px solid var(--line); padding:10px 0 2px; }
+.card-prompt summary { color:var(--accent2); cursor:pointer; font-size:13px; margin-bottom:6px; }
+.card-prompt-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.card-prompt-scroll { min-width:0; border:1px solid var(--line); border-radius:8px; background:#0e171f; padding:8px 10px; }
+@media (max-width:540px) { .card-prompt-columns { grid-template-columns:1fr; } }
+.card-prompt-scroll h4 { margin:4px 0 6px; font-size:13px; color:var(--text); }
+.card-prompt-scroll p { max-height:20rem; margin:0; overflow:auto; overscroll-behavior:contain; color:#dce6ed; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6; font-size:13px; }
+.card-prompt-missing { margin:0; padding:11px 14px 0; color:var(--muted); font-size:12px; }
+
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="header">
+    <div>
+      <div class="eyebrow">2026.12.17 · API 批量结果</div>
+      <h1>H3 2K API 批量看板</h1>
+      <div class="subtitle">任务 13–87 · 源图 1–75</div>
+    </div>
+    <div class="summary"><div class="source">75 组 · 70 条成片 · 5 条超时</div><div class="mode-actions"><button type="button" id="overviewButton" class="secondary" aria-controls="evaluationOverview" aria-expanded="false">查看评价汇总</button></div></div>
+  </header>
+  <div class="progress single-view"><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div><div class="progress-label" id="progressLabel">1 / 75</div></div>
+  <section class="viewer single-view">
+    <div class="comparison">
+      <section aria-label="输入参考图"><div class="media-label">输入参考图</div><div class="reference"><img id="referenceImage" alt=""></div></section>
+      <section aria-label="视频结果"><div class="media-label">视频结果</div><div class="media" id="media"></div></section>
+    </div>
+    <div class="info">
+      <div class="task-head"><div><div class="task-title" id="taskTitle">任务 —</div><div class="time" id="taskTime">—</div></div><div class="model" id="taskModel">—</div></div>
+      <div class="meta" id="meta"></div>
+      <details id="promptDetails" hidden><summary>查看提交给 OneAPI 的提示词</summary><p id="promptText"></p></details>
+      <div class="review">
+        <button id="prevButton">上一组</button>
+        <input id="evaluation" type="text" aria-label="本组评价" placeholder="输入本组评价，按 Enter 保存">
+        <button id="saveButton" class="secondary">保存评价</button>
+        <button id="nextButton" class="primary">下一组</button>
+        <button id="exportButton">导出评价</button>
+        <div class="save-state" id="saveState">评价保存于当前浏览器</div>
+      </div>
+    </div>
+  </section>
+  <div class="footer single-view">本页评价保存在当前浏览器，可导出 CSV。</div>
+  <section class="overview" id="evaluationOverview" aria-labelledby="overviewTitle" hidden>
+    <header class="overview-head">
+      <div><h2 id="overviewTitle">评价汇总</h2><p id="overviewCount" role="status"></p></div>
+      <label class="overview-search">搜索<input id="overviewSearch" type="search" placeholder="任务号、源图序号或评价内容"></label>
+    </header>
+    <div class="overview-filters" id="overviewFilters" role="group" aria-label="筛选审看状态">
+      <button type="button" data-filter="all" aria-pressed="true">全部<span class="overview-filter-count" data-count="all"></span></button>
+      <button type="button" data-filter="pass" aria-pressed="false">通过<span class="overview-filter-count" data-count="pass"></span></button>
+      <button type="button" data-filter="issue" aria-pressed="false">有问题<span class="overview-filter-count" data-count="issue"></span></button>
+      <button type="button" data-filter="pending" aria-pressed="false">待确认<span class="overview-filter-count" data-count="pending"></span></button>
+      <button type="button" data-filter="blank" aria-pressed="false">无文字评价<span class="overview-filter-count" data-count="blank"></span></button>
+    </div>
+    <p class="overview-empty" id="overviewEmpty" hidden></p>
+    <div class="overview-list" id="overviewList"></div>
+  </section>
+</main>
+<script>
+const records = [{"A":"13","B":"46373.46533401621","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-013.mp4","sourceIndex":1,"reference":"images/task-13-reference.jpg","poster":"images/task-13-poster.jpg","dimensions":"1920 × 1440"},{"A":"14","B":"46373.46821116898","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-014.mp4","sourceIndex":2,"reference":"images/task-14-reference.jpg","poster":"images/task-14-poster.jpg","dimensions":"1920 × 1440"},{"A":"15","B":"46373.47087116898","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-015.mp4","sourceIndex":3,"reference":"images/task-15-reference.jpg","poster":"images/task-15-poster.jpg","dimensions":"1440 × 1440"},{"A":"16","B":"46373.4732391088","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-016.mp4","sourceIndex":4,"reference":"images/task-16-reference.jpg","poster":"images/task-16-poster.jpg","dimensions":"1920 × 1440"},{"A":"17","B":"46373.47457394676","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-017.mp4","sourceIndex":5,"reference":"images/task-17-reference.jpg","poster":"images/task-17-poster.jpg","dimensions":"1920 × 1440"},{"A":"18","B":"46373.47712512731","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-018.mp4","sourceIndex":6,"reference":"images/task-18-reference.jpg","poster":"images/task-18-poster.jpg","dimensions":"1920 × 1440"},{"A":"19","B":"46373.47992347222","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-019.mp4","sourceIndex":7,"reference":"images/task-19-reference.jpg","poster":"images/task-19-poster.jpg","dimensions":"1920 × 1440"},{"A":"20","B":"46373.48231972222","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-020.mp4","sourceIndex":8,"reference":"images/task-20-reference.jpg","poster":"images/task-20-poster.jpg","dimensions":"1920 × 1440"},{"A":"21","B":"46373.484957280096","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-021.mp4","sourceIndex":9,"reference":"images/task-21-reference.jpg","poster":"images/task-21-poster.jpg","dimensions":"2560 × 1440"},{"A":"22","B":"46373.48830225695","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-022.mp4","sourceIndex":10,"reference":"images/task-22-reference.jpg","poster":"images/task-22-poster.jpg","dimensions":"1920 × 1440"},{"A":"23","B":"46373.49100851852","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-023.mp4","sourceIndex":11,"reference":"images/task-23-reference.jpg","poster":"images/task-23-poster.jpg","dimensions":"2560 × 1440"},{"A":"24","B":"46373.49436011574","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-024.mp4","sourceIndex":12,"reference":"images/task-24-reference.jpg","poster":"images/task-24-poster.jpg","dimensions":"2560 × 1440"},{"A":"25","B":"46373.49746491898","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-025.mp4","sourceIndex":13,"reference":"images/task-25-reference.jpg","poster":"images/task-25-poster.jpg","dimensions":"2560 × 1440"},{"A":"26","B":"46373.50054678241","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-026.mp4","sourceIndex":14,"reference":"images/task-26-reference.jpg","poster":"images/task-26-poster.jpg","dimensions":"2944 × 1248"},{"A":"27","B":"46373.50339648149","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-027.mp4","sourceIndex":15,"reference":"images/task-27-reference.jpg","poster":"images/task-27-poster.jpg","dimensions":"2560 × 1440"},{"A":"28","B":"46373.506218807874","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-028.mp4","sourceIndex":16,"reference":"images/task-28-reference.jpg","poster":"images/task-28-poster.jpg","dimensions":"2560 × 1440"},{"A":"29","B":"46373.50916914352","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-029.mp4","sourceIndex":17,"reference":"images/task-29-reference.jpg","poster":"images/task-29-poster.jpg","dimensions":"1920 × 1440"},{"A":"30","B":"46373.51178945602","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-030.mp4","sourceIndex":18,"reference":"images/task-30-reference.jpg","poster":"images/task-30-poster.jpg","dimensions":"2560 × 1440"},{"A":"31","B":"46373.51489491898","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-031.mp4","sourceIndex":19,"reference":"images/task-31-reference.jpg","poster":"images/task-31-poster.jpg","dimensions":"2944 × 1248"},{"A":"32","B":"46373.51772194445","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-032.mp4","sourceIndex":20,"reference":"images/task-32-reference.jpg","poster":"images/task-32-poster.jpg","dimensions":"2560 × 1440"},{"A":"33","B":"46373.520554525465","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-033.mp4","sourceIndex":21,"reference":"images/task-33-reference.jpg","poster":"images/task-33-poster.jpg","dimensions":"2560 × 1440"},{"A":"34","B":"46373.52346799769","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-034.mp4","sourceIndex":22,"reference":"images/task-34-reference.jpg","poster":"images/task-34-poster.jpg","dimensions":"2560 × 1440"},{"A":"35","B":"46373.52629943287","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-035.mp4","sourceIndex":23,"reference":"images/task-35-reference.jpg","poster":"images/task-35-poster.jpg","dimensions":"2560 × 1440"},{"A":"36","B":"46373.5295216088","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-036.mp4","sourceIndex":24,"reference":"images/task-36-reference.jpg","poster":"images/task-36-poster.jpg","dimensions":"2944 × 1248"},{"A":"37","B":"46373.532578900464","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-037.mp4","sourceIndex":25,"reference":"images/task-37-reference.jpg","poster":"images/task-37-poster.jpg","dimensions":"2560 × 1440"},{"A":"38","B":"46373.53555670139","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-038.mp4","sourceIndex":26,"reference":"images/task-38-reference.jpg","poster":"images/task-38-poster.jpg","dimensions":"2560 × 1440"},{"A":"39","B":"46373.53856894676","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-039.mp4","sourceIndex":27,"reference":"images/task-39-reference.jpg","poster":"images/task-39-poster.jpg","dimensions":"2560 × 1440"},{"A":"40","B":"46373.54139630787","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-040.mp4","sourceIndex":28,"reference":"images/task-40-reference.jpg","poster":"images/task-40-poster.jpg","dimensions":"2560 × 1440"},{"A":"41","B":"46373.54479526621","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-041.mp4","sourceIndex":29,"reference":"images/task-41-reference.jpg","poster":"images/task-41-poster.jpg","dimensions":"2944 × 1248"},{"A":"42","B":"46373.548104409725","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-042.mp4","sourceIndex":30,"reference":"images/task-42-reference.jpg","poster":"images/task-42-poster.jpg","dimensions":"2944 × 1248"},{"A":"43","B":"46373.55160607639","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-043.mp4","sourceIndex":31,"reference":"images/task-43-reference.jpg","poster":"images/task-43-poster.jpg","dimensions":"2944 × 1248"},{"A":"44","B":"46373.55462818287","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-044.mp4","sourceIndex":32,"reference":"images/task-44-reference.jpg","poster":"images/task-44-poster.jpg","dimensions":"2944 × 1248"},{"A":"45","B":"46373.557342638895","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-045.mp4","sourceIndex":33,"reference":"images/task-45-reference.jpg","poster":"images/task-45-poster.jpg","dimensions":"2560 × 1440"},{"A":"46","B":"46373.56051891204","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-046.mp4","sourceIndex":34,"reference":"images/task-46-reference.jpg","poster":"images/task-46-poster.jpg","dimensions":"2944 × 1248"},{"A":"47","B":"46373.56378247686","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-047.mp4","sourceIndex":35,"reference":"images/task-47-reference.jpg","poster":"images/task-47-poster.jpg","dimensions":"1440 × 2560"},{"A":"48","B":"46373.56651432871","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-048.mp4","sourceIndex":36,"reference":"images/task-48-reference.jpg","poster":"images/task-48-poster.jpg","dimensions":"1920 × 1440"},{"A":"49","B":"46373.568988611114","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-049.mp4","sourceIndex":37,"reference":"images/task-49-reference.jpg","poster":"images/task-49-poster.jpg","dimensions":"1920 × 1440"},{"A":"50","B":"46373.57135127315","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-050.mp4","sourceIndex":38,"reference":"images/task-50-reference.jpg","poster":"images/task-50-poster.jpg","dimensions":"1440 × 1920"},{"A":"51","B":"46373.57387552084","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-051.mp4","sourceIndex":39,"reference":"images/task-51-reference.jpg","poster":"images/task-51-poster.jpg","dimensions":"2560 × 1440"},{"A":"52","B":"46373.576698703706","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-052.mp4","sourceIndex":40,"reference":"images/task-52-reference.jpg","poster":"images/task-52-poster.jpg","dimensions":"1920 × 1440"},{"A":"53","B":"46373.57984304398","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-053.mp4","sourceIndex":41,"reference":"images/task-53-reference.jpg","poster":"images/task-53-poster.jpg","dimensions":"2560 × 1440"},{"A":"54","B":"46373.58301991899","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-054.mp4","sourceIndex":42,"reference":"images/task-54-reference.jpg","poster":"images/task-54-poster.jpg","dimensions":"2560 × 1440"},{"A":"55","B":"46373.586046006945","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-055.mp4","sourceIndex":43,"reference":"images/task-55-reference.jpg","poster":"images/task-55-poster.jpg","dimensions":"1920 × 1440"},{"A":"56","B":"46373.58848831019","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-056.mp4","sourceIndex":44,"reference":"images/task-56-reference.jpg","poster":"images/task-56-poster.jpg","dimensions":"1920 × 1440"},{"A":"57","B":"46373.591172939814","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-057.mp4","sourceIndex":45,"reference":"images/task-57-reference.jpg","poster":"images/task-57-poster.jpg","dimensions":"1920 × 1440"},{"A":"58","B":"46373.5936697338","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-058.mp4","sourceIndex":46,"reference":"images/task-58-reference.jpg","poster":"images/task-58-poster.jpg","dimensions":"1920 × 1440"},{"A":"59","B":"46373.595946701396","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-059.mp4","sourceIndex":47,"reference":"images/task-59-reference.jpg","poster":"images/task-59-poster.jpg","dimensions":"1920 × 1440"},{"A":"60","B":"46373.59831736111","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-060.mp4","sourceIndex":48,"reference":"images/task-60-reference.jpg","poster":"images/task-60-poster.jpg","dimensions":"2944 × 1248"},{"A":"61","B":"46373.60137993056","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-061.mp4","sourceIndex":49,"reference":"images/task-61-reference.jpg","poster":"images/task-61-poster.jpg","dimensions":"2560 × 1440"},{"A":"62","B":"46373.60400733796","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-062.mp4","sourceIndex":50,"reference":"images/task-62-reference.jpg","poster":"images/task-62-poster.jpg","dimensions":"1440 × 2560"},{"A":"63","B":"46373.60686678241","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-063.mp4","sourceIndex":51,"reference":"images/task-63-reference.jpg","poster":"images/task-63-poster.jpg","dimensions":"2560 × 1440"},{"A":"64","B":"46373.60981137732","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-064.mp4","sourceIndex":52,"reference":"images/task-64-reference.jpg","poster":"images/task-64-poster.jpg","dimensions":"1920 × 1440"},{"A":"65","B":"46373.612886689814","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-065.mp4","sourceIndex":53,"reference":"images/task-65-reference.jpg","poster":"images/task-65-poster.jpg","dimensions":"1920 × 1440"},{"A":"66","B":"46373.61617270833","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-066.mp4","sourceIndex":54,"reference":"images/task-66-reference.jpg","poster":"images/task-66-poster.jpg","dimensions":"1440 × 1440"},{"A":"67","B":"46373.618257395836","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-067.mp4","sourceIndex":55,"reference":"images/task-67-reference.jpg","poster":"images/task-67-poster.jpg","dimensions":"1440 × 1440"},{"A":"68","B":"46373.62058443287","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-068.mp4","sourceIndex":56,"reference":"images/task-68-reference.jpg","poster":"images/task-68-poster.jpg","dimensions":"1440 × 1920"},{"A":"69","B":"46373.62339752315","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-069.mp4","sourceIndex":57,"reference":"images/task-69-reference.jpg","poster":"images/task-69-poster.jpg","dimensions":"1920 × 1440"},{"A":"70","B":"46373.6258252662","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-070.mp4","sourceIndex":58,"reference":"images/task-70-reference.jpg","poster":"images/task-70-poster.jpg","dimensions":"1920 × 1440"},{"A":"71","B":"46373.62854787037","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-071.mp4","sourceIndex":59,"reference":"images/task-71-reference.jpg","poster":"images/task-71-poster.jpg","dimensions":"1920 × 1440"},{"A":"72","B":"46373.63135209491","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-072.mp4","sourceIndex":60,"reference":"images/task-72-reference.jpg","poster":"images/task-72-poster.jpg","dimensions":"1440 × 1920"},{"A":"73","B":"46373.63409453704","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-073.mp4","sourceIndex":61,"reference":"images/task-73-reference.jpg","poster":"images/task-73-poster.jpg","dimensions":"1920 × 1440"},{"A":"74","B":"46373.6366612037","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-074.mp4","sourceIndex":62,"reference":"images/task-74-reference.jpg","poster":"images/task-74-poster.jpg","dimensions":"2560 × 1440"},{"A":"75","B":"46373.639834664355","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-075.mp4","sourceIndex":63,"reference":"images/task-75-reference.jpg","poster":"images/task-75-poster.jpg","dimensions":"1920 × 1440"},{"A":"76","B":"46373.64228856481","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-076.mp4","sourceIndex":64,"reference":"images/task-76-reference.jpg","poster":"images/task-76-poster.jpg","dimensions":"1920 × 1440"},{"A":"77","B":"46373.644781319446","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-077.mp4","sourceIndex":65,"reference":"images/task-77-reference.jpg","poster":"images/task-77-poster.jpg","dimensions":"2560 × 1440"},{"A":"78","B":"46373.64774284722","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-078.mp4","sourceIndex":66,"reference":"images/task-78-reference.jpg","poster":"images/task-78-poster.jpg","dimensions":"2560 × 1440"},{"A":"79","B":"46373.651163622686","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-079.mp4","sourceIndex":67,"reference":"images/task-79-reference.jpg","poster":"images/task-79-poster.jpg","dimensions":"2560 × 1440"},{"A":"80","B":"46373.65404850695","C":"失败","F":"腾讯云视频处理超时（300 秒）","G":"MiniMax-H3","H":"","sourceIndex":68,"reference":"images/task-80-reference.jpg","poster":"","dimensions":""},{"A":"81","B":"46373.65786564815","C":"失败","F":"腾讯云视频处理超时（300 秒）","G":"MiniMax-H3","H":"","sourceIndex":69,"reference":"images/task-81-reference.jpg","poster":"","dimensions":""},{"A":"82","B":"46373.66180606482","C":"失败","F":"腾讯云视频处理超时（300 秒）","G":"MiniMax-H3","H":"","sourceIndex":70,"reference":"images/task-82-reference.jpg","poster":"","dimensions":""},{"A":"83","B":"46373.665617604165","C":"失败","F":"腾讯云视频处理超时（300 秒）","G":"MiniMax-H3","H":"","sourceIndex":71,"reference":"images/task-83-reference.jpg","poster":"","dimensions":""},{"A":"84","B":"46373.669478159725","C":"失败","F":"腾讯云视频处理超时（300 秒）","G":"MiniMax-H3","H":"","sourceIndex":72,"reference":"images/task-84-reference.jpg","poster":"","dimensions":""},{"A":"85","B":"46373.67335290509","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-085.mp4","sourceIndex":73,"reference":"images/task-85-reference.jpg","poster":"images/task-85-poster.jpg","dimensions":"2560 × 1440"},{"A":"86","B":"46373.67619758102","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-086.mp4","sourceIndex":74,"reference":"images/task-86-reference.jpg","poster":"images/task-86-poster.jpg","dimensions":"2560 × 1440"},{"A":"87","B":"46373.67901260417","C":"成功","F":"","G":"MiniMax-H3","H":"https://github.com/lh13264744927-ux/h3-selected-showcase-20261104/releases/download/h3-2k-api-20261217/api-2k-087.mp4","sourceIndex":75,"reference":"images/task-87-reference.jpg","poster":"images/task-87-poster.jpg","dimensions":"2560 × 1440"}];
+const videoPathPrefix = "";
+const storageKey = "H3_20261217_api2k_online_review_v1";
+const state = { index: 0, evaluations: loadEvaluations() };
+const els = { media:document.getElementById('media'), taskTitle:document.getElementById('taskTitle'), taskTime:document.getElementById('taskTime'), taskModel:document.getElementById('taskModel'), meta:document.getElementById('meta'), evaluation:document.getElementById('evaluation'), saveState:document.getElementById('saveState'), prevButton:document.getElementById('prevButton'), saveButton:document.getElementById('saveButton'), nextButton:document.getElementById('nextButton'), exportButton:document.getElementById('exportButton'), progressBar:document.getElementById('progressBar'), progressLabel:document.getElementById('progressLabel') };
+function loadEvaluations(){ try { return JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch { return {}; } }
+function persistEvaluations(){ localStorage.setItem(storageKey, JSON.stringify(state.evaluations)); }
+function escapeHtml(value){ return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function excelDate(serial){ return new Date(Date.UTC(1899,11,30) + Number(serial) * 86400000); }
+function formatDate(serial){ const d=excelDate(serial); const p=new Intl.DateTimeFormat('zh-CN',{timeZone:'UTC',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(d); const v=Object.fromEntries(p.map(x=>[x.type,x.value])); return `${v.year}-${v.month}-${v.day} ${v.hour}:${v.minute}:${v.second}`; }
+function current(){ return records[state.index]; }
+function saveEvaluation(){ const record=current(); const text=els.evaluation.value.trim(); state.evaluations = loadEvaluations(); if(text){ state.evaluations[record.A] = {text, updatedAt:new Date().toISOString()}; } else { delete state.evaluations[record.A]; } persistEvaluations(); els.saveState.textContent = text ? '已保存当前评价' : '当前评价已清空'; }
+function exportEvaluations(){ saveEvaluation(); const rows=[['任务序号','评价','保存时间']]; records.forEach(r => { const item=state.evaluations[r.A]; rows.push([r.A,item?.text || '',item?.updatedAt || '']); }); const csv='\uFEFF'+rows.map(row=>row.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n'); const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='H3_2K_API_20261217_评价.csv'; a.click(); URL.revokeObjectURL(url); }
+function renderMedia(record){ const hasVideo=record.C === '成功' && record.H; if(hasVideo){ els.media.innerHTML=`<span class="badge success">成功</span><span class="task-number">#${escapeHtml(record.A)}</span><video controls playsinline preload="none" poster="${escapeHtml(record.poster)}" src="${escapeHtml(record.H)}" aria-label="任务 ${escapeHtml(record.A)} 视频"></video>`; } else { els.media.innerHTML=`<span class="badge failure">失败</span><span class="task-number">#${escapeHtml(record.A)}</span><div class="failed"><div><strong>暂无视频</strong><span>${escapeHtml(record.F || '记录未提供视频地址')}</span></div></div>`; } }
+function renderMeta(record){ const rows=[]; if(record.dimensions) rows.push(['实际尺寸',record.dimensions]); if(record.J) rows.push(['Trace ID',record.J]); if(record.difyRunId) rows.push(['Dify',record.difyRunId]); if(record.sourceName) rows.push(['图片文件',record.sourceName]); if(record.I) rows.push(['云任务',record.I]); if(record.F) rows.push(['失败原因',record.F]); els.meta.innerHTML=rows.map(([label,value])=>`<div class="meta-row"><div class="meta-label">${escapeHtml(label)}</div><div class="meta-value ${label==='失败原因'?'reason':''}" title="${escapeHtml(value)}">${escapeHtml(value)}</div></div>`).join(''); }
+const referenceImage = document.getElementById('referenceImage');
+const promptDetails = document.getElementById('promptDetails');
+const promptText = document.getElementById('promptText');
+function renderReference(record) {
+  referenceImage.src = record.reference;
+  referenceImage.alt = `源图 ${record.sourceIndex}`;
+  promptDetails.hidden = !record.prompt;
+  promptDetails.open = false;
+  promptText.textContent = record.prompt || '';
+}
+function render(){ const record=current(); renderMedia(record); renderReference(record); renderMeta(record); els.taskTitle.textContent=`任务 ${record.A} · 源图 ${record.sourceIndex}`; els.taskTime.textContent=record.difyRunId ? `补跑批次 · Excel 第 ${record.row} 行` : `${formatDate(record.B)}（北京时间）`; els.taskModel.textContent=record.G || '—'; els.evaluation.value=state.evaluations[record.A]?.text || ''; els.saveState.textContent=state.evaluations[record.A] ? '已载入已保存评价' : '当前任务尚未记录评价'; els.prevButton.disabled=state.index===0; els.nextButton.disabled=state.index===records.length-1; els.progressLabel.textContent=`${state.index+1} / ${records.length}`; els.progressBar.style.width=`${((state.index+1)/records.length)*100}%`; }
+els.prevButton.addEventListener('click',()=>{ saveEvaluation(); if(state.index>0){ state.index--; render(); } });
+els.saveButton.addEventListener('click',saveEvaluation);
+els.nextButton.addEventListener('click',()=>{ saveEvaluation(); if(state.index<records.length-1){ state.index++; render(); } });
+els.exportButton.addEventListener('click',exportEvaluations);
+els.evaluation.addEventListener('keydown',event=>{ if(event.key==='Enter'){ event.preventDefault(); saveEvaluation(); } });
+
+const overview = document.getElementById('evaluationOverview');
+const overviewList = document.getElementById('overviewList');
+const overviewCount = document.getElementById('overviewCount');
+const overviewEmpty = document.getElementById('overviewEmpty');
+const overviewSearch = document.getElementById('overviewSearch');
+const overviewButton = document.getElementById('overviewButton');
+const overviewFilters = document.getElementById('overviewFilters');
+const statusKey = `${storageKey}_status`;
+const statusLabels = {pass:'通过', issue:'有问题', pending:'待确认'};
+let overviewFilter = 'all';
+
+function loadStatuses() {
+  try { return JSON.parse(localStorage.getItem(statusKey) || '{}') || {}; }
+  catch { return {}; }
+}
+
+function classifyReview(record, text) {
+  if (!record.H || record.C === '失败') return 'issue';
+  const normalized = text.normalize('NFKC').trim().toLowerCase();
+  if (!normalized) return 'pending';
+  const clauses = normalized.split(/[，,。；;！!？?\n]+/).map(clause => clause.trim()).filter(Boolean);
+  for (const clause of clauses) {
+    if (/不通过|不合格|不达标|不可用|不能用|有问题|有瑕疵|失败|超时|异常|穿帮|跳帧|闪屏|闪烁|变形|抖动|乱码|画面漂移|过曝|不自然|不稳定|太快|太慢/.test(clause)
+        && !/^(没有|没发现|未发现|未见|无|没|未出现|不会|不太|基本没有|基本无|整体无)/.test(clause)) {
+      return 'issue';
+    }
+    if (/出现(了)?(多余|新增|额外)的人|擅自(新增|改变)|人物(突现|凭空出现)/.test(clause)) return 'issue';
+  }
+  const clearPass = /^(通过|合格|可用|正常|无问题|没问题|没有问题|(?:一切|整体)正常|(?:整体)?没啥问题|很好|不错|满意|ok|okay|pass|✅|✔️?)(?:的|了|吧|即可)?$/;
+  return clauses.some(clause => clearPass.test(clause)) ? 'pass' : 'pending';
+}
+
+function setReviewStatus(record, selection) {
+  const saved = loadStatuses();
+  if (Object.hasOwn(statusLabels, selection)) saved[record.A] = selection;
+  else delete saved[record.A];
+  try { localStorage.setItem(statusKey, JSON.stringify(saved)); }
+  catch {
+    refreshOverview();
+    overviewCount.textContent = '状态保存失败，请检查浏览器的本地存储。';
+    return;
+  }
+  refreshOverview();
+  const nextPicker = overviewList.querySelector(`select[data-task="${record.A}"]`);
+  (nextPicker || overviewFilters.querySelector('[aria-pressed="true"]'))?.focus({preventScroll:true});
+}
+
+const subtitle = document.querySelector('.subtitle');
+const singleSubtitle = subtitle.textContent;
+const evaluationHash = '#reviews';
+const isOverview = () => location.hash === evaluationHash;
+let activeOverviewPlayer = null;
+let displayedSingle = false;
+
+function releaseOverviewPlayer() {
+  if (!activeOverviewPlayer) return;
+  const {video, button} = activeOverviewPlayer;
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  video.replaceWith(button);
+  activeOverviewPlayer = null;
+}
+
+function playInOverview(button, record) {
+  releaseOverviewPlayer();
+  const video = document.createElement('video');
+  video.controls = true;
+  video.playsInline = true;
+  video.setAttribute('aria-label', `任务 ${record.A} 视频`);
+  video.poster = overviewPoster(record);
+  video.src = videoPathPrefix + record.H;
+  button.replaceWith(video);
+  activeOverviewPlayer = {video, button};
+  video.focus();
+  video.play().catch(() => { if (video.error) video.replaceWith(button); });
+}
+
+function overviewPoster(record) {
+  return record.poster;
+}
+
+function makeIssuePrompt(record) {
+  if (!record.prompt) {
+    const notice = document.createElement('p');
+    notice.className = 'card-prompt-missing';
+    notice.textContent = '提示词待补。该批结果表只记录了任务状态和视频地址等信息。';
+    return notice;
+  }
+  const details = document.createElement('details');
+  details.className = 'card-prompt';
+  details.innerHTML = `<summary>查看提示词（中文 / English）</summary>
+    <div class="card-prompt-columns">
+      <section class="card-prompt-scroll"><h4>中文译文</h4><p lang="zh-CN" tabindex="0" aria-label="中文译文"></p></section>
+      <section class="card-prompt-scroll"><h4>英文原文 · OneAPI 实际提交</h4><p lang="en" tabindex="0" aria-label="英文原文"></p></section>
+    </div>`;
+  details.querySelector('[lang="zh-CN"]').textContent = record.promptZh;
+  details.querySelector('[lang="en"]').textContent = record.prompt;
+  return details;
+}
+
+function makeReviewCard({record, text, verdict, manual, auto}) {
+  const article = document.createElement('article');
+  article.className = 'review-card';
+  const sourceLabel = record.sourceIndex ? ` · 源图 ${record.sourceIndex}` : '';
+  article.innerHTML = `
+    <header class="review-card-head"><div><h3>任务 ${escapeHtml(record.A + sourceLabel)}</h3>
+      <p class="review-file">${escapeHtml(record.dimensions || record.F || '')}</p></div>
+      <span class="review-state ${verdict}">${statusLabels[verdict]}</span></header>
+    <div class="review-pair">
+      <figure><figcaption>输入参考图</figcaption><div class="review-slot">
+        <img loading="lazy" src="${escapeHtml(record.reference)}" alt="源图 ${record.sourceIndex}">
+      </div></figure>
+      <figure><figcaption>视频结果</figcaption><div class="review-slot" data-video-slot></div></figure>
+    </div>
+    <div class="review-copy"><span class="label">评价</span><p data-evaluation></p>
+      <div class="review-actions"><label>审看状态
+        <select data-task="${record.A}" aria-label="任务 ${record.A} 的审看状态">
+          <option value="">自动判定（${statusLabels[auto]}）</option>
+          <option value="pass">通过</option><option value="issue">有问题</option><option value="pending">待确认</option>
+        </select></label>
+        <button type="button" data-open>查看此组</button></div>
+    </div>`;
+
+  if (verdict === 'issue') {
+    article.querySelector('.review-copy').before(makeIssuePrompt(record));
+  }
+  const evaluation = article.querySelector('[data-evaluation]');
+  evaluation.textContent = text || '尚未填写';
+  evaluation.classList.toggle('blank-review', !text);
+  const picker = article.querySelector('select');
+  picker.value = manual;
+  picker.addEventListener('change', () => setReviewStatus(record, picker.value));
+  article.querySelector('[data-open]').addEventListener('click', () => {
+    state.index = records.indexOf(record);
+    location.hash = '';
+    window.scrollTo(0,0);
+  });
+  const slot = article.querySelector('[data-video-slot]');
+  if (!record.H) {
+    const message = document.createElement('span');
+    message.className = 'media-unavailable';
+    message.textContent = record.F || '暂无视频';
+    slot.append(message);
+    return article;
+  }
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'poster-button';
+  button.setAttribute('aria-label', `播放任务 ${record.A} 视频`);
+  button.innerHTML = `<img loading="lazy" src="${escapeHtml(overviewPoster(record))}" alt=""><span class="play-text">播放视频</span>`;
+  button.addEventListener('click', () => playInOverview(button, record));
+  slot.append(button);
+  return article;
+}
+
+function refreshOverview() {
+  const saved = loadEvaluations();
+  const statuses = loadStatuses();
+  const query = overviewSearch.value.trim().toLowerCase();
+  const counts = {all:records.length, pass:0, issue:0, pending:0, blank:0};
+  const reviewed = records.map(record => {
+    const value = saved?.[record.A]?.text;
+    const text = typeof value === 'string' && value.trim() ? value : '';
+    const auto = classifyReview(record, text);
+    const selected = statuses[record.A];
+    const manual = Object.hasOwn(statusLabels, selected) ? selected : '';
+    const verdict = manual || auto;
+    counts[verdict] += 1;
+    if (!text) counts.blank += 1;
+    return {record, text, verdict, manual, auto};
+  });
+  const visible = reviewed.filter(({record,text,verdict}) => {
+    const matchStatus = overviewFilter === 'all' || overviewFilter === verdict || (overviewFilter === 'blank' && !text);
+    const searchable = `任务 ${record.A} 源图 ${record.sourceIndex} ${record.sourceName || ''} ${text}`.toLowerCase();
+    return matchStatus && (!query || searchable.includes(query));
+  });
+  for (const button of overviewFilters.querySelectorAll('[data-filter]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.filter === overviewFilter));
+    button.querySelector('[data-count]').textContent = counts[button.dataset.filter];
+  }
+  releaseOverviewPlayer();
+  overviewList.replaceChildren(...visible.map(makeReviewCard));
+  overviewCount.textContent = `显示 ${visible.length} / ${counts.all} 组 · ${counts.all-counts.blank} 组已填写评价 · ${counts.blank} 组无文字评价`;
+  overviewEmpty.hidden = visible.length > 0;
+  overviewEmpty.textContent = '没有符合当前筛选的任务。';
+}
+
+function renderMode() {
+  const showingOverview = isOverview();
+  document.body.classList.toggle('overview-mode',showingOverview);
+  overview.hidden = !showingOverview;
+  overviewButton.textContent = showingOverview ? '返回逐组查看' : '查看评价汇总';
+  overviewButton.setAttribute('aria-expanded',String(showingOverview));
+  document.title = showingOverview ? 'H3 评价汇总' : 'H3 2K API 批量看板';
+  subtitle.hidden = showingOverview;
+  subtitle.textContent = singleSubtitle;
+  if (showingOverview) {
+    els.media.querySelector('video')?.pause();
+    refreshOverview();
+  } else {
+    releaseOverviewPlayer();
+    state.evaluations = loadEvaluations();
+    render();
+    displayedSingle = true;
+  }
+}
+
+function saveDraftIfChanged() {
+  if (displayedSingle && els.evaluation.value.trim() !== (state.evaluations[current().A]?.text || '')) saveEvaluation();
+}
+
+overviewButton.addEventListener('click', () => {
+  if (isOverview()) {
+    location.hash = '';
+  } else {
+    saveDraftIfChanged();
+    location.hash = evaluationHash;
+  }
+});
+overviewSearch.addEventListener('input',refreshOverview);
+overviewFilters.addEventListener('click', event => {
+  const filter = event.target.closest('button[data-filter]');
+  if (!filter || filter.dataset.filter === overviewFilter) return;
+  overviewFilter = filter.dataset.filter;
+  refreshOverview();
+});
+window.addEventListener('hashchange',renderMode);
+window.addEventListener('storage', event => { if (isOverview() && (event.key === storageKey || event.key === statusKey)) refreshOverview(); });
+window.addEventListener('focus', () => {
+  if (isOverview() && !activeOverviewPlayer) refreshOverview();
+});
+renderMode();
+</script>
+</body>
+</html>
