@@ -1420,26 +1420,61 @@ for (const [index, tab] of tabs.entries()) {
 window.addEventListener("hashchange", showHash);
 showHash();
 
-const readyTimeout = 8000;
+// Buffer the three short original clips before starting a synchronized review.
+let activeLoad;
+const localClips = new WeakMap();
 
-function waitForFrame(video) {
+async function prepareClip(video, signal) {
+  if (localClips.has(video)) return;
+  const url = video.src;
+  // Cancel native preload so it cannot compete with the buffered download.
+  video.removeAttribute("src");
+  video.load();
+  try {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const requestSignal = AbortSignal.any([signal, AbortSignal.timeout(15000)]);
+        const response = await fetch(url, {
+          signal: requestSignal, cache: attempt ? "reload" : "default",
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const bytes = await response.arrayBuffer();
+        if (bytes.byteLength < 1024) throw new Error("Incomplete video");
+        signal.throwIfAborted();
+        const objectUrl = URL.createObjectURL(new Blob([bytes], {type: "video/mp4"}));
+        localClips.set(video, objectUrl);
+        video.src = objectUrl;
+        return;
+      } catch (error) {
+        if (signal.aborted || attempt === 2) throw error;
+      }
+    }
+  } finally {
+    if (!localClips.has(video)) video.src = url;
+  }
+}
+
+function resetClip(video) {
+  if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && video.currentTime === 0) {
+    return Promise.resolve();
+  }
   return new Promise((resolve, reject) => {
-    const clean = () => {
+    function finish() {
+      if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || video.seeking) return;
+      cleanup();
+      resolve();
+    }
+    function fail() {
+      cleanup();
+      reject(new Error("Video unavailable"));
+    }
+    function cleanup() {
       clearTimeout(timer);
       video.removeEventListener("loadeddata", finish);
       video.removeEventListener("seeked", finish);
       video.removeEventListener("error", fail);
-    };
-    const finish = () => {
-      if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || video.seeking) return;
-      clean();
-      resolve();
-    };
-    const fail = () => {
-      clean();
-      reject(new Error("视频读取失败"));
-    };
-    const timer = setTimeout(fail, readyTimeout);
+    }
+    const timer = setTimeout(fail, 5000);
     video.addEventListener("loadeddata", finish);
     video.addEventListener("seeked", finish);
     video.addEventListener("error", fail);
@@ -1448,10 +1483,13 @@ function waitForFrame(video) {
       video.load();
     }
     video.currentTime = 0;
-    if (video.error) fail();
-    else finish();
+    finish();
   });
 }
+
+window.addEventListener("hashchange", () => {
+  if (activeLoad?.section.closest("[hidden]")) activeLoad.controller.abort();
+});
 
 for (const section of document.querySelectorAll("[data-player]")) {
   const button = section.querySelector("button");
@@ -1461,32 +1499,32 @@ for (const section of document.querySelectorAll("[data-player]")) {
     if (videos.some(video => !video.paused)) {
       videos.forEach(video => video.pause());
       button.textContent = "同步播放";
-      status.textContent = "";
       return;
     }
+    activeLoad?.controller.abort();
+    const controller = new AbortController();
+    activeLoad = {controller, section};
     document.querySelectorAll("video").forEach(video => video.pause());
     document.querySelectorAll("[data-player] button").forEach(control => {
       if (!control.disabled) control.textContent = "同步播放";
     });
     button.disabled = true;
-    status.textContent = "准备播放…";
+    status.textContent = "正在缓冲三档视频…";
     try {
-      await Promise.all(videos.map(waitForFrame));
-      if (section.closest("[hidden]")) {
-        status.textContent = "";
-        return;
-      }
-      const results = await Promise.allSettled(videos.map(video => video.play()));
-      if (results.some(result => result.status === "rejected")) {
-        throw new Error("部分视频无法播放");
-      }
+      await Promise.all(videos.map(video => prepareClip(video, controller.signal)));
+      await Promise.all(videos.map(resetClip));
+      if (controller.signal.aborted || section.closest("[hidden]")) return;
+      await Promise.all(videos.map(video => video.play()));
       button.textContent = "同步暂停";
       status.textContent = "";
     } catch {
       videos.forEach(video => video.pause());
-      status.textContent = "视频准备失败，请重试或使用单条播放按钮。";
+      status.textContent = controller.signal.aborted ? "" : "缓冲失败，请重试或播放单条。";
+      controller.abort();
     } finally {
       button.disabled = false;
+      if (activeLoad?.controller === controller) activeLoad = undefined;
+      if (section.closest("[hidden]")) status.textContent = "";
     }
   });
 }
