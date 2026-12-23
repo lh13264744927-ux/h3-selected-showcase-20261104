@@ -131,6 +131,22 @@ button.secondary { color:var(--accent2); }
 .issue-detail { margin:7px 0 0; font-size:12px; color:var(--muted); line-height:1.6; }
 .issue-detail strong { color:var(--text); }
 
+
+.solution-nav { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 18px; }
+.solution-nav button { display:flex; align-items:center; gap:8px; min-height:42px; font-weight:650; }
+.solution-nav .open { color:#ffb6b6; border-color:#70434a; background:#2b2028; }
+.solution-nav .closed { color:#a2f7ca; border-color:#326957; background:#152e29; }
+.solution-section { grid-column:1/-1; display:grid; grid-template-columns:subgrid; gap:16px; align-items:start; scroll-margin-top:24px; }
+.solution-heading { grid-column:1/-1; padding:14px 16px; border:1px solid var(--line); border-left:4px solid #d28d8d; background:#191f29; border-radius:9px; }
+.solution-section.closed .solution-heading { border-left-color:#70c9a9; }
+.solution-heading h3 { margin:0; font-size:19px; }
+.solution-heading p { margin:3px 0 0; color:var(--muted); font-size:13px; }
+.solution-empty { grid-column:1/-1; margin:0 0 8px; color:var(--muted); font-size:13px; }
+.review-card .resolution-badge { margin:0 0 6px; display:inline-block; font-size:11px; padding:3px 7px; border-radius:5px; border:1px solid #53606b; }
+.review-card .resolution-badge.closed { color:#a2f7ca; border-color:#326957; background:#152e29; }
+.review-card .resolution-badge.open { color:#ffb6b6; border-color:#70434a; background:#2b2028; }
+.review-state-stack { display:flex; flex-direction:column; align-items:flex-end; white-space:nowrap; }
+
 </style>
 </head>
 <body>
@@ -184,10 +200,14 @@ button.secondary { color:var(--accent2); }
     <section class="issue-categories" aria-label="问题分类">
       <h3>问题分类</h3>
       <p class="issue-category-help">补跑 30 组：29 条成片、1 条 Dify 失败。5 条历史超时已被补跑结果替换，未重复计数。<a href="?batch=2k-supp&amp;problem=all#reviews" style="color:var(--accent2)">只看 2K 补跑的待处理问题</a></p>
-      <p class="issue-category-help">待处理分类已剔除用户确认有改善的复测源图和手动标为通过的任务。T074、T076 仍保留。可在「历史问题记录」查看原分类；量化候选不等于不通过。数量随批次变化。</p>
+      <p class="issue-category-help">待处理分类已剔除用户确认有改善的复测源图和手动标为通过的任务。T074、T076 仍保留。点击「问题处理总览」同时查看已解决与未解决；可在「历史问题记录」查看原分类；量化候选不等于不通过。数量随批次变化。</p>
       <div class="issue-category-buttons" id="issueCategoryButtons" role="group" aria-label="筛选问题类型"></div>
     </section>
     <p class="overview-empty" id="overviewEmpty" hidden></p>
+    <div class="solution-nav" id="solutionNav" hidden>
+      <button type="button" class="open" id="jumpOpen">未解决</button>
+      <button type="button" class="closed" id="jumpClosed">已解决</button>
+    </div>
     <div class="overview-list" id="overviewList"></div>
   </section>
 </main>
@@ -269,11 +289,11 @@ let overviewFilter = 'all';
 const issueAuditData = {"1K-026":{"baseline":"T001","motionEstimate":[9.6,1.3]},"13":{"baseline":"T001","motionEstimate":[6.7,1.3]},"1K-027":{"baseline":"T051","motionEstimate":[4.6,2.0]},"14":{"baseline":"T051"},"1K-028":{"baseline":"T052","motionEstimate":[6.7,2.8]},"15":{"baseline":"T052","motionEstimate":[5.7,2.8]},"1K-029":{"baseline":"T053"},"16":{"baseline":"T053","motionEstimate":[6.5,3.6]},"1K-030":{"baseline":"T002","motionEstimate":[7.5,2.9]},"17":{"baseline":"T002"},"1K-031":{"baseline":"T071","motionEstimate":[6.4,2.4]},"18":{"baseline":"T071","motionEstimate":[8.5,2.4]},"1K-032":{"baseline":"T091","motionEstimate":[5.7,3.3]},"19":{"baseline":"T091"},"1K-033":{"baseline":"T003","motionEstimate":[6.8,3.0]},"20":{"baseline":"T003","motionEstimate":[5.7,3.0]},"1K-034":{"baseline":"T092","motionEstimate":[10.8,5.0]},"21":{"baseline":"T092","motionEstimate":[13.6,5.0]},"1K-035":{"baseline":"T004","motionEstimate":[10.2,2.5]},"22":{"baseline":"T004"},"1K-036":{"baseline":"T005"},"23":{"baseline":"T005"},"1K-037":{"baseline":"T054","motionEstimate":[9.6,3.6]},"24":{"baseline":"T054"},"1K-038":{"baseline":"T006","motionEstimate":[5.0,2.8]},"25":{"baseline":"T006","motionEstimate":[12.7,2.8]},"1K-039":{"baseline":"T055","motionEstimate":[9.6,4.1]},"26":{"baseline":"T055","motionEstimate":[8.9,4.1]},"1K-040":{"baseline":"T007"},"27":{"baseline":"T007","motionEstimate":[10.6,6.0]},"1K-041":{"baseline":"T072","motionEstimate":[23.9,9.9]},"28":{"baseline":"T072","motionEstimate":[16.8,9.9]},"1K-042":{"baseline":"T073"},"29":{"baseline":"T073","motionEstimate":[19.6,2.6]},"1K-043":{"baseline":"T081","motionEstimate":[22.8,4.1],"findings":[["camera","与12.9同图相比大幅推进，原有展示范围明显缩小"]]},"30":{"baseline":"T081","motionEstimate":[15.1,4.1]},"1K-044":{"baseline":"T056","motionEstimate":[5.2,2.6]},"31":{"baseline":"T056","motionEstimate":[26.7,2.6]},"1K-045":{"baseline":"T057","motionEstimate":[20.9,2.4],"findings":[["camera","明显推进至床边近景，主体取景范围缩小"]]},"32":{"baseline":"T057","motionEstimate":[7.2,2.4]},"1K-046":{"baseline":"T008","motionEstimate":[6.8,2.5]},"33":{"baseline":"T008","motionEstimate":[8.2,2.5]},"1K-047":{"baseline":"T009","motionEstimate":[10.7,4.9]},"34":{"baseline":"T009","motionEstimate":[12.7,4.9]},"1K-048":{"baseline":"T010"},"35":{"baseline":"T010"},"1K-049":{"baseline":"T082","motionEstimate":[7.2,3.0]},"36":{"baseline":"T082","motionEstimate":[9.1,3.0]},"1K-050":{"baseline":"T058"},"37":{"baseline":"T058","motionEstimate":[6.3,3.7]},"1K-051":{"baseline":"T011"},"38":{"baseline":"T011"},"1K-052":{"baseline":"T012","motionEstimate":[8.1,4.1]},"39":{"baseline":"T012","motionEstimate":[17.9,4.1]},"1K-053":{"baseline":"T083","motionEstimate":[5.2,2.1]},"40":{"baseline":"T083","motionEstimate":[4.4,2.1]},"1K-054":{"baseline":"T013","motionEstimate":[15.0,3.2]},"41":{"baseline":"T013","motionEstimate":[28.7,3.2]},"1K-055":{"baseline":"T014","motionEstimate":[14.5,4.2]},"42":{"baseline":"T014","motionEstimate":[11.4,4.2]},"1K-056":{"baseline":"T059"},"43":{"baseline":"T059"},"1K-057":{"baseline":"T015"},"44":{"baseline":"T015","motionEstimate":[13.5,3.7]},"1K-058":{"baseline":"T016"},"45":{"baseline":"T016","motionEstimate":[10.1,5.1]},"1K-059":{"baseline":"T084"},"46":{"baseline":"T084","motionEstimate":[14.6,1.4]},"1K-060":{"baseline":"T085","motionEstimate":[9.3,4.9]},"47":{"baseline":"T085"},"1K-061":{"baseline":"T060","motionEstimate":[8.0,2.5]},"48":{"baseline":"T060"},"1K-062":{"baseline":"T017","motionEstimate":[20.2,2.1],"findings":[["camera","与12.9同图相比视点与观察方向改变明显；实际提交正文缺失"]]},"49":{"baseline":"T017","motionEstimate":[6.6,2.1]},"1K-063":{"baseline":"T018","motionEstimate":[7.4,2.8]},"50":{"baseline":"T018","motionEstimate":[20.9,2.8]},"1K-064":{"baseline":"T019","motionEstimate":[14.0,2.9]},"51":{"baseline":"T019","motionEstimate":[10.4,2.9]},"1K-065":{"baseline":"T074"},"52":{"baseline":"T074"},"1K-066":{"baseline":"T020"},"53":{"baseline":"T020"},"1K-067":{"baseline":"T021"},"54":{"baseline":"T021"},"1K-068":{"baseline":"T075"},"55":{"baseline":"T075"},"1K-069":{"baseline":"T086","motionEstimate":[9.3,2.7]},"56":{"baseline":"T086","motionEstimate":[11.1,2.7]},"1K-070":{"baseline":"T061","motionEstimate":[45.6,5.0],"findings":[["camera","全景大幅推进成桌面笔记本近景"],["rigid","笔记本屏幕打开姿态变化"]]},"57":{"baseline":"T061"},"1K-071":{"baseline":"T022"},"58":{"baseline":"T022","motionEstimate":[10.7,2.4]},"1K-072":{"baseline":"T076","findings":[["rigid","中途橱柜出现打开后的黑色区域，随后恢复"]]},"59":{"baseline":"T076","findings":[["light","尾帧接近全黑；12.9同图曝光稳定"]]},"1K-073":{"baseline":"T087","motionEstimate":[8.5,2.4]},"60":{"baseline":"T087","motionEstimate":[19.6,2.4]},"1K-074":{"baseline":"T023"},"61":{"baseline":"T023"},"1K-075":{"baseline":"T093"},"62":{"baseline":"T093"},"1K-076":{"baseline":"T062"},"63":{"baseline":"T062","motionEstimate":[16.8,2.6]},"1K-077":{"baseline":"T024","motionEstimate":[10.3,3.6]},"64":{"baseline":"T024"},"1K-078":{"baseline":"T063"},"65":{"baseline":"T063"},"1K-079":{"baseline":"T025"},"66":{"baseline":"T025"},"1K-080":{"baseline":"T077","motionEstimate":[7.4,4.2]},"67":{"baseline":"T077","motionEstimate":[8.9,4.2]},"1K-081":{"baseline":"T026","motionEstimate":[4.0,1.9]},"68":{"baseline":"T026","motionEstimate":[11.5,1.9]},"1K-082":{"baseline":"T094","motionEstimate":[5.2,1.8]},"69":{"baseline":"T094"},"1K-083":{"baseline":"T027","motionEstimate":[8.9,1.7]},"70":{"baseline":"T027","motionEstimate":[4.7,1.7]},"1K-084":{"baseline":"T088","motionEstimate":[7.1,2.8]},"71":{"baseline":"T088","motionEstimate":[9.7,2.8]},"1K-085":{"baseline":"T100","motionEstimate":[19.5,2.6]},"72":{"baseline":"T100"},"1K-086":{"baseline":"T099","motionEstimate":[9.6,3.8]},"73":{"baseline":"T099","motionEstimate":[7.9,3.8]},"1K-087":{"baseline":"T028"},"74":{"baseline":"T028","motionEstimate":[13.0,3.2]},"1K-088":{"baseline":"T064","motionEstimate":[6.6,3.7]},"75":{"baseline":"T064"},"1K-089":{"baseline":"T089"},"76":{"baseline":"T089"},"1K-090":{"baseline":"T029","motionEstimate":[7.3,3.5]},"77":{"baseline":"T029","motionEstimate":[9.6,3.5]},"1K-091":{"baseline":"T030","motionEstimate":[7.8,2.0]},"78":{"baseline":"T030"},"1K-092":{"baseline":"T031"},"79":{"baseline":"T031"},"1K-093":{"baseline":"T032"},"80":{"baseline":"T032","motionEstimate":[6.5,4.3]},"1K-094":{"baseline":"T033"},"81":{"baseline":"T033"},"1K-095":{"baseline":"T034"},"82":{"baseline":"T034"},"1K-096":{"baseline":"T035","motionEstimate":[30.3,3.3],"findings":[["camera","较12.9同图大幅接近餐桌，取景明显改变"]]},"83":{"baseline":"T035","motionEstimate":[17.7,3.3],"findings":[["camera","T035：正文要求短距离慢推；成片大幅接近餐桌，远景展示范围缩小，2K 仍明显大于 12.9。"]]},"1K-097":{"baseline":"T036","motionEstimate":[5.7,2.1]},"84":{"baseline":"T036","motionEstimate":[12.5,2.1],"findings":[["camera","T036：正文要求小幅右横移，成片横移可见幅度偏大；画面运动量约 12.5%，对照 12.9 约 2.1%。"]]},"1K-098":{"baseline":"T037","motionEstimate":[9.6,2.8]},"85":{"baseline":"T037","motionEstimate":[20.5,2.8]},"1K-099":{"baseline":"T038","motionEstimate":[9.6,3.3]},"86":{"baseline":"T038","motionEstimate":[20.2,3.3]},"87":{"baseline":"T039"},"88":{"baseline":"T040"},"89":{"baseline":"T065"},"90":{"baseline":"T041","motionEstimate":[20.9,4.2]},"91":{"baseline":"T042","motionEstimate":[18.4,7.3],"findings":[["camera","实际正文要求短距离慢推，成片较12.9推进明显过远"]]},"92":{"baseline":"T043","motionEstimate":[7.8,3.6],"findings":[["curtain","同图抽帧显示白纱覆盖改变，实际正文要求保留主边与轮廓"]]},"93":{"baseline":"T044"},"94":{"baseline":"T078","motionEstimate":[22.2,6.6]},"95":{"baseline":"T045","motionEstimate":[12.8,1.9]},"96":{"baseline":"T095"},"97":{"baseline":"T046"},"98":{"baseline":"T079","findings":[["light","实际正文要求已有阴影局部柔化，成片产生大块亮面"]]},"99":{"baseline":"T080","motionEstimate":[12.1,6.1]},"100":{"baseline":"T047","motionEstimate":[19.0,2.3]},"101":{"baseline":"T096","motionEstimate":[10.0,5.0]},"102":{"baseline":"T066"},"103":{"baseline":"T097","motionEstimate":[6.9,3.4]},"104":{"baseline":"T048","findings":[["object","原图左侧只见局部叶片，API首帧补出高大落地盆栽"]]},"105":{"baseline":"T049"},"106":{"baseline":"T067"},"107":{"baseline":"T090","motionEstimate":[6.9,2.6]},"108":{"baseline":"T068"},"109":{"baseline":"T050"},"110":{"baseline":"T098","motionEstimate":[5.4,1.8]},"111":{"baseline":"T069","motionEstimate":[5.4,3.0]},"112":{"baseline":"T070"},"2K-S076":{"baseline":"T040","findings":[["camera","T040：正文要求沿起始视轴短距离慢推；2K 由厅景推成餐桌近景，左右结构留量明显减少。"]]},"2K-S077":{"baseline":"T065"},"2K-S078":{"baseline":"T041","motionEstimate":[9.0,4.2]},"2K-S079":{"baseline":"T042","findings":[["light","T042：正文要求首帧匹配原光、仅地板局部增亮；成片首帧明显偏暗后全场拉亮，首尾平均灰度约 67→150。"]]},"2K-S080":{"baseline":"T043","motionEstimate":[11.8,3.6],"findings":[["camera","T043：短程慢推实际推进偏深，最后沙发和边缘家具明显裁切。"],["curtain","T043：正文仅允许局部下摆褶皱原地微摆；实际白纱整段铺入玻璃区域，覆盖明显增大。"]]},"2K-S081":{"baseline":"T044","findings":[["curtain","T044：正文指示纱帘、厚帘均全覆盖并从中间对开；参考图没有充分的同层双片证据，成片主要是靠窗一段帘布斜摆并改变遮挡。"]]},"2K-S082":{"baseline":"T078"},"2K-S083":{"baseline":"T045"},"2K-S084":{"baseline":"T095"},"2K-S085":{"baseline":"T046"},"2K-S086":{"baseline":"T079","motionEstimate":[11.7,5.0],"findings":[["light","T079：冰箱门与邻近区域仍出现硬边斜扫亮斑，超出局部柔光的目标。"],["camera","T079：短距离前推正文仍推至明显更窄的取景，运动量约 11.7%，对照 12.9 约 5.0%。"]]},"2K-S087":{"baseline":"T080","motionEstimate":[20.6,6.1],"findings":[["camera","T080：短距离前推成片大幅靠近水槽，炉台和近端空间退出画边；运动量约 20.6%，对照 12.9 约 6.1%。"]]},"2K-S088":{"baseline":"T047","motionEstimate":[8.0,2.3]},"2K-S089":{"baseline":"T096"},"2K-S090":{"baseline":"T066","findings":[["light","T066：全画面中后段明显变暗，整帧亮度变化约 27.3，12.9 为 2.9；正文要求总体曝光保持。"]]},"2K-S091":{"baseline":"T097"},"2K-S092":{"baseline":"T048","motionEstimate":[6.4,3.6]},"2K-S093":{"baseline":"T049"},"2K-S094":{"baseline":"T067"},"2K-S095":{"baseline":"T090","motionEstimate":[10.8,2.6],"findings":[["camera","T090：正文要求极慢短右弧，成片视点转动较大，终点桌面和画框明显放大；运动量约 10.8%，12.9 约 2.6%。"]]},"2K-S096":{"baseline":"T068","motionEstimate":[4.8,2.8],"findings":[["light","T068：墙纸上仍生成三角形硬边亮区；整体幅度较旧 1K 小，但局部光斑形状仍不够柔。"]]},"2K-S097":{"baseline":"T050","motionEstimate":[8.9,3.2]},"2K-S098":{"baseline":"T098"},"2K-S099":{"baseline":"T069"},"2K-S100":{"baseline":"T070"},"1K-M075":{"baseline":"T039"}};
 
 const issueLabels = {
-  any:'待处理问题', confirmed:'已确认／不复测', history:'历史问题记录', plant:'植物动作', light:'光影／曝光', camera:'运镜／构图',
+  split:'问题处理总览', any:'未解决', confirmed:'已解决', history:'历史问题记录', plant:'植物动作', light:'光影／曝光', camera:'运镜／构图',
   curtain:'窗帘动作', object:'新增物体', rigid:'无关物体运动／形变',
   uncertain:'问题待确认', failure:'Dify 失败', missing:'未见成片', timeout:'超时无视频', motionCandidate:'运动量偏大候选'
 };
-const issueFilterKeys = ['all','any','plant','light','camera','curtain','object','rigid','uncertain','failure','missing','motionCandidate','confirmed','history'];
+const issueFilterKeys = ['split','all','any','plant','light','camera','curtain','object','rigid','uncertain','failure','missing','motionCandidate','confirmed','history'];
 const acknowledgedRetests = new Set(["T005","T024","T043","T048","T066","T068","T079","T080","T091"]);
 const requestedProblem = new URLSearchParams(location.search).get('problem');
 let issueCategory = requestedProblem==='all' ? 'any' : issueFilterKeys.includes(requestedProblem) ? requestedProblem : 'all';
@@ -316,7 +336,7 @@ function issueFor(record,text,manual) {
 }
 function categoryMatch(info,key) {
   if (key==='all') return true;
-  if (key==='history') return info.tags.length>0;
+  if (key==='history'||key==='split') return info.tags.length>0;
   if (key==='confirmed') return !!info.closure && info.tags.length>0;
   if (info.closure) return false;
   if (key==='any') return info.tags.length>0;
@@ -451,9 +471,12 @@ function makeReviewCard({record, text, verdict, manual, auto, issueInfo}) {
   article.className = 'review-card';
   const sourceLabel = record.sourceIndex ? ` · 源图 ${record.sourceIndex}` : '';
   article.innerHTML = `
-    <header class="review-card-head"><div><h3>任务 ${escapeHtml(record.A + sourceLabel)}</h3>
+    <header class="review-card-head"><div><h3>任务 ${escapeHtml(record.A + sourceLabel + (issueInfo.baseline ? ' / '+issueInfo.baseline : ''))}</h3>
       <p class="review-file">${escapeHtml([record.resolution,(record.batch==='2k-supp'?`补跑第 ${record.batchOrdinal} 组`:''),record.dimensions || record.F,record.priorResult?'原超时已补齐':''].filter(Boolean).join(' · '))}</p></div>
-      <span class="review-state ${verdict}">${statusLabels[verdict]}</span></header>
+      <div class="review-state-stack">
+        ${issueInfo.tags.length?`<span class="resolution-badge ${issueInfo.closure?'closed':'open'}">${issueInfo.closure?'已解决':'未解决'}</span>`:''}
+        <span class="review-state ${verdict}">${statusLabels[verdict]}</span>
+      </div></header>
     <div class="review-pair">
       <figure><figcaption>输入参考图</figcaption><div class="review-slot">
         <img loading="lazy" src="${escapeHtml(record.reference)}" alt="源图 ${record.sourceIndex}">
@@ -503,6 +526,44 @@ function makeReviewCard({record, text, verdict, manual, auto, issueInfo}) {
   return article;
 }
 
+
+function makeSolutionSection(title,description,items,closed) {
+  const section=document.createElement('section');
+  section.className='solution-section '+(closed?'closed':'open');
+  section.id=closed?'solutionClosed':'solutionOpen';
+  const header=document.createElement('header');
+  header.className='solution-heading';
+  const h=document.createElement('h3'); h.textContent=`${title} · ${items.length} 条`;
+  const p=document.createElement('p'); p.textContent=description;
+  header.append(h,p);section.append(header);
+  if(items.length) section.append(...items.map(makeReviewCard));
+  else {const e=document.createElement('p');e.className='solution-empty';e.textContent='当前筛选下没有记录。';section.append(e);}
+  return section;
+}
+function renderProblemViews(visible,reviewed,counts) {
+  const grouping=issueCategory==='split';
+  const nav=document.getElementById('solutionNav');
+  nav.hidden=!grouping;
+  document.getElementById('overviewTitle').textContent=grouping?'问题处理总览':'评价汇总';
+  if(!grouping){
+    overviewList.replaceChildren(...visible.map(makeReviewCard));
+    overviewCount.textContent=`显示 ${visible.length} / ${counts.all} 组 · ${counts.all-counts.blank} 组已填写评价 · ${counts.blank} 组无文字评价`;
+    return;
+  }
+  const pending=visible.filter(x=>!x.issueInfo.closure);
+  const solved=visible.filter(x=>!!x.issueInfo.closure);
+  const historical=reviewed.filter(x=>x.issueInfo.tags.length>0);
+  document.getElementById('jumpOpen').textContent=`未解决 ${pending.length} 条 ↓`;
+  document.getElementById('jumpClosed').textContent=`已解决 ${solved.length} 条 ↓`;
+  overviewList.replaceChildren(
+    makeSolutionSection('未解决','仍待处理：画面问题、待确认项和未出片缺口。',pending,false),
+    makeSolutionSection('已解决','按用户确认有改善、无需继续复测，或人工标记通过归类；历史成片和原评价未删除。',solved,true)
+  );
+  overviewCount.textContent=`问题记录 ${visible.length} / ${historical.length} 条 · 未解决 ${pending.length} · 已解决 ${solved.length}`;
+}
+document.getElementById('jumpOpen').addEventListener('click',()=>document.getElementById('solutionOpen')?.scrollIntoView({behavior:'smooth',block:'start'}));
+document.getElementById('jumpClosed').addEventListener('click',()=>document.getElementById('solutionClosed')?.scrollIntoView({behavior:'smooth',block:'start'}));
+
 function refreshOverview() {
   const saved = loadEvaluations();
   const statuses = loadStatuses();
@@ -537,8 +598,7 @@ function refreshOverview() {
     button.querySelector('[data-category-count]').textContent=reviewed.filter(r=>categoryMatch(r.issueInfo,key)).length;
   }
   releaseOverviewPlayer();
-  overviewList.replaceChildren(...visible.map(makeReviewCard));
-  overviewCount.textContent = `显示 ${visible.length} / ${counts.all} 组 · ${counts.all-counts.blank} 组已填写评价 · ${counts.blank} 组无文字评价`;
+  renderProblemViews(visible,reviewed,counts);
   overviewEmpty.hidden = visible.length > 0;
   overviewEmpty.textContent = '没有符合当前筛选的任务。';
 }
