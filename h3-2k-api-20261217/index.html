@@ -195,12 +195,11 @@ button.secondary { color:var(--accent2); }
       <button type="button" data-filter="pass" aria-pressed="false">通过<span class="overview-filter-count" data-count="pass"></span></button>
       <button type="button" data-filter="issue" aria-pressed="false">有问题<span class="overview-filter-count" data-count="issue"></span></button>
       <button type="button" data-filter="pending" aria-pressed="false">待确认<span class="overview-filter-count" data-count="pending"></span></button>
-      <button type="button" data-filter="blank" aria-pressed="false">无文字评价<span class="overview-filter-count" data-count="blank"></span></button>
     </div>
     <section class="issue-categories" aria-label="问题分类">
       <h3>问题分类</h3>
       <p class="issue-category-help">补跑 30 组：29 条成片、1 条 Dify 失败。5 条历史超时已被补跑结果替换，未重复计数。<a href="?batch=2k-supp&amp;problem=all#reviews" style="color:var(--accent2)">只看 2K 补跑的待处理问题</a></p>
-      <p class="issue-category-help">待处理分类已剔除用户确认有改善的复测源图和手动标为通过的任务。T074、T076 仍保留。点击「问题处理总览」同时查看已解决与未解决；可在「历史问题记录」查看原分类；量化候选不等于不通过。数量随批次变化。</p>
+      <p class="issue-category-help">待处理分类已剔除用户确认有改善的复测源图和明确通过的任务。T074、T076 仍保留。点击「问题处理总览」同时查看已解决与未解决；可在「历史问题记录」查看原分类；量化候选不等于不通过。数量随批次变化。</p>
       <div class="issue-category-buttons" id="issueCategoryButtons" role="group" aria-label="筛选问题类型"></div>
     </section>
     <p class="overview-empty" id="overviewEmpty" hidden></p>
@@ -326,12 +325,15 @@ function reviewIssueTags(record,text,manual) {
   if (manual==='issue' && !tags.size) tags.add('uncertain');
   return [...tags];
 }
+function explicitPassText(text) {
+  return /^(?:通过|已通过|过了|过|合格|可用|正常|无问题|没问题|没有问题|整体正常|一切正常|很好|不错|满意|ok|okay|pass|✅|✔️?)(?:的|了|吧|即可)?[。.!！]?$/.test(text.normalize('NFKC').trim().toLowerCase());
+}
 function issueFor(record,text,manual) {
   const reviewed=reviewIssueTags(record,text,manual);
   const details=issueAuditData[record.A]||{};
   const findings=details.findings||[];
   const tags=[...new Set([...reviewed,...findings.map(f=>f[0])])];
-  const closure=record.H ? (acknowledgedRetests.has(details.baseline) ? 'retest' : manual==='pass' ? 'manualPass' : '') : '';
+  const closure=record.H ? (manual==='pass' ? 'manualPass' : manual ? '' : acknowledgedRetests.has(details.baseline) ? 'retest' : explicitPassText(text) ? 'textPass' : '') : '';
   return {tags, reviewed, findings, baseline:details.baseline, motionEstimate:details.motionEstimate, closure};
 }
 function categoryMatch(info,key) {
@@ -356,7 +358,8 @@ function makeIssueAnnotation(info, manual) {
   panel.append(tags);
   function detail(text) { const p=document.createElement('p'); p.className='issue-detail'; p.textContent=text;panel.append(p); }
   if (info.closure==='retest') detail('此源图已用新版 API 复测，用户确认有改善；不列入本轮待处理。旧片评价保留。');
-  else if (info.closure==='manualPass') detail('此任务已手动标记通过，不列入本轮待处理。');
+  else if (info.closure==='manualPass') detail('此任务已确认通过，不列入本轮待处理。');
+  else if (info.closure==='textPass') detail('用户评价已确认通过，不列入本轮待处理。');
   if (info.reviewed.filter(k=>!['timeout','missing','failure'].includes(k)).length) detail('来源：已有评价／人工标记');
   if (info.findings.length) detail('同图复核（12.9 '+info.baseline+'）：'+info.findings.map(f=>f[1]).join('；'));
   if (info.motionEstimate) detail('估算画面运动量：API '+info.motionEstimate[0]+'% ／ 12.9 '+info.motionEstimate[1]+'%（仅复核候选）');
@@ -372,6 +375,7 @@ function loadStatuses() {
 function classifyReview(record, text) {
   if (record.C==='缺失') return 'pending';
   if (!record.H || record.C === '失败') return 'issue';
+  if (acknowledgedRetests.has(issueAuditData[record.A]?.baseline) || explicitPassText(text)) return 'pass';
   if (issueAuditData[record.A]?.findings?.length) return 'issue';
   const normalized = text.normalize('NFKC').trim().toLowerCase();
   if (!normalized) return 'pending';
@@ -483,7 +487,7 @@ function makeReviewCard({record, text, verdict, manual, auto, issueInfo}) {
       </div></figure>
       <figure><figcaption>视频结果</figcaption><div class="review-slot" data-video-slot></div></figure>
     </div>
-    <div class="review-copy"><span class="label">评价</span><p data-evaluation></p>
+    <div class="review-copy"><span class="label" data-evaluation-label>评价</span><p data-evaluation></p>
       <div class="review-actions"><label>审看状态
         <select data-task="${record.A}" aria-label="任务 ${record.A} 的审看状态">
           <option value="">自动判定（${statusLabels[auto]}）</option>
@@ -498,8 +502,13 @@ function makeReviewCard({record, text, verdict, manual, auto, issueInfo}) {
     article.querySelector('.review-copy').before(makeIssuePrompt(record));
   }
   const evaluation = article.querySelector('[data-evaluation]');
-  evaluation.textContent = text || '尚未填写';
-  evaluation.classList.toggle('blank-review', !text);
+  if (text) {
+    evaluation.textContent=text;
+    if (issueInfo.closure && issueInfo.tags.length) article.querySelector('[data-evaluation-label]').textContent='历史评价';
+  } else {
+    article.querySelector('[data-evaluation-label]').remove();
+    evaluation.remove();
+  }
   const picker = article.querySelector('select');
   picker.value = manual;
   picker.addEventListener('change', () => setReviewStatus(record, picker.value));
@@ -547,7 +556,7 @@ function renderProblemViews(visible,reviewed,counts) {
   document.getElementById('overviewTitle').textContent=grouping?'问题处理总览':'评价汇总';
   if(!grouping){
     overviewList.replaceChildren(...visible.map(makeReviewCard));
-    overviewCount.textContent=`显示 ${visible.length} / ${counts.all} 组 · ${counts.all-counts.blank} 组已填写评价 · ${counts.blank} 组无文字评价`;
+    overviewCount.textContent=`显示 ${visible.length} / ${counts.all} 组 · 通过 ${counts.pass} · 有问题 ${counts.issue} · 待确认 ${counts.pending}`;
     return;
   }
   const pending=visible.filter(x=>!x.issueInfo.closure);
@@ -570,21 +579,20 @@ function refreshOverview() {
   const query = overviewSearch.value.trim().toLowerCase();
   const selectedResolution = resolutionFilter.value;
   const batch = records.filter(record => !selectedResolution || (selectedResolution === '2k-supp' ? record.batch === '2k-supp' : record.resolution === selectedResolution));
-  const counts = {all:batch.length, pass:0, issue:0, pending:0, blank:0};
+  const counts = {all:batch.length, pass:0, issue:0, pending:0};
   const reviewed = batch.map(record => {
     const value = saved?.[record.A]?.text;
     const text = typeof value === 'string' && value.trim() ? value : '';
     const auto = classifyReview(record, text);
     const selected = statuses[record.A];
     const manual = Object.hasOwn(statusLabels, selected) ? selected : '';
-    const verdict = manual || auto;
     const issueInfo=issueFor(record,text,manual);
-    if (verdict!=='issue' || !issueInfo.closure) counts[verdict] += 1;
-    if (!text) counts.blank += 1;
+    const verdict=!record.H ? auto : issueInfo.closure ? 'pass' : manual || auto;
+    counts[verdict] += 1;
     return {record, text, verdict, manual, auto, issueInfo};
   });
   const visible = reviewed.filter(({record,text,verdict,issueInfo}) => {
-    const matchStatus = overviewFilter === 'all' || (overviewFilter === verdict && (verdict!=='issue' || !issueInfo.closure)) || (overviewFilter === 'blank' && !text);
+    const matchStatus = overviewFilter === 'all' || overviewFilter === verdict;
     const searchable = `任务 ${record.A} 源图 ${record.sourceIndex} ${record.sourceName || ''} ${text} ${issueInfo.baseline||''} ${issueInfo.tags.map(k=>issueLabels[k]).join(' ')} ${issueInfo.findings.map(f=>f[1]).join(' ')}`.toLowerCase();
     return matchStatus && categoryMatch(issueInfo,issueCategory) && (!query || searchable.includes(query));
   });
