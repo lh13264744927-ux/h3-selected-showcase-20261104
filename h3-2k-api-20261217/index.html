@@ -132,10 +132,6 @@ button.secondary { color:var(--accent2); }
 .issue-detail strong { color:var(--text); }
 
 
-.solution-nav { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 18px; }
-.solution-nav button { display:flex; align-items:center; gap:8px; min-height:42px; font-weight:650; }
-.solution-nav .open { color:#ffb6b6; border-color:#70434a; background:#2b2028; }
-.solution-nav .closed { color:#a2f7ca; border-color:#326957; background:#152e29; }
 .solution-section { grid-column:1/-1; display:grid; grid-template-columns:subgrid; gap:16px; align-items:start; scroll-margin-top:24px; }
 .solution-heading { grid-column:1/-1; padding:14px 16px; border:1px solid var(--line); border-left:4px solid #d28d8d; background:#191f29; border-radius:9px; }
 .solution-section.closed .solution-heading { border-left-color:#70c9a9; }
@@ -182,7 +178,7 @@ button.secondary { color:var(--accent2); }
 @media(max-width:850px){.case .review-pair{grid-template-columns:repeat(2,minmax(0,1fr))}.case .review-pair:has(figure:nth-child(3):last-child) figure:first-child{grid-column:1/-1}.case .review-actions{flex-wrap:wrap}}
 @media(max-width:540px){.case .review-pair{grid-template-columns:1fr}}
 
-.resolve-case{font-size:12px;padding:5px 10px;min-height:30px;background:transparent;color:#b1c3d3}.issue-category-buttons button[data-category=any][aria-pressed=true]{background:#432c21;color:#ffd3ad;border-color:#9e6843}.issue-category-buttons button[data-category=confirmed][aria-pressed=true]{background:#17382d;color:#acf3d5;border-color:#438d73}.issue-categories #caseStates{padding-bottom:12px;border-bottom:1px solid #32414c}.review-outcome{margin:0;padding:11px 15px;line-height:1.7;background:#121f29;font-size:14px;color:#dae8f0;border-top:1px solid var(--line)}.review-outcome strong{color:#ffcd91;margin-right:14px}.case:has(.resolution-badge.closed) .review-outcome strong{color:#91e5c3}.issue-categories[hidden],.overview-filters[hidden],.solution-nav[hidden]{display:none!important}.case [data-video-slot]:not(:has(button,video)){display:grid;place-items:center;padding:12px;color:#a4b8c6}.case .review-card-head{gap:10px}.case .issue-tags{flex:1}.case .issue-tags:empty{display:none}.case .review-slot video{object-fit:contain}.review-card.case {scroll-margin-top:14px}
+.resolve-case{font-size:12px;padding:5px 10px;min-height:30px;background:transparent;color:#b1c3d3}.issue-category-buttons button[data-category=any][aria-pressed=true]{background:#432c21;color:#ffd3ad;border-color:#9e6843}.issue-category-buttons button[data-category=confirmed][aria-pressed=true]{background:#17382d;color:#acf3d5;border-color:#438d73}.issue-categories #caseStates{padding-bottom:12px;border-bottom:1px solid #32414c}.review-outcome{margin:0;padding:11px 15px;line-height:1.7;background:#121f29;font-size:14px;color:#dae8f0;border-top:1px solid var(--line)}.review-outcome strong{color:#ffcd91;margin-right:14px}.case:has(.resolution-badge.closed) .review-outcome strong{color:#91e5c3}.issue-categories[hidden],.overview-filters[hidden]{display:none!important}.case [data-video-slot]:not(:has(button,video)){display:grid;place-items:center;padding:12px;color:#a4b8c6}.case .review-card-head{gap:10px}.case .issue-tags{flex:1}.case .issue-tags:empty{display:none}.case .review-slot video{object-fit:contain}.review-card.case {scroll-margin-top:14px}
 </style>
 </head>
 <body>
@@ -238,10 +234,6 @@ button.secondary { color:var(--accent2); }
       <div class="issue-category-buttons" id="issueCategoryButtons" role="group" aria-label="筛选问题类型"></div>
     </section>
     <p class="overview-empty" id="overviewEmpty" hidden></p>
-    <div class="solution-nav" id="solutionNav" hidden>
-      <button type="button" class="open" id="jumpOpen">未解决</button>
-      <button type="button" class="closed" id="jumpClosed">已解决</button>
-    </div>
     <div class="overview-list" id="overviewList"></div>
   </section>
 </main>
@@ -715,7 +707,6 @@ function makeSolutionSection(title,description,items,closed) {
 function renderProblemViews(visible,counts,grouped) {
   const pending=grouped?visible.filter(g=>!g.closed):[], solved=grouped?visible.filter(g=>g.closed):[];
   const split=grouped && issueState==='split';
-  document.getElementById('solutionNav').hidden=!split;
   overviewFilters.hidden=grouped;document.querySelector('.issue-categories').hidden=!grouped;
   document.getElementById('overviewTitle').textContent=grouped?'问题汇总':resolutionFilter.value+' · 评价汇总';
   if(!grouped){
@@ -725,12 +716,8 @@ function renderProblemViews(visible,counts,grouped) {
   }
   overviewCount.textContent=`${visible.length} 个方案 · 未解决 ${pending.length} · 已解决 ${solved.length} · ${visible.filter(g=>g.retest).length} 个有复测片${visible.some(g=>!g.retest)?' · 待补复测 '+visible.filter(g=>!g.retest).map(g=>'源图 '+g.id).join('、'):''}`;
   if(!split){overviewList.replaceChildren(...visible.map(makeCase));return;}
-  document.getElementById('jumpOpen').textContent=`未解决 ${pending.length} ↓`;
-  document.getElementById('jumpClosed').textContent=`已解决 ${solved.length} ↓`;
   overviewList.replaceChildren(...[...(pending.length?[makeSolutionSection('未解决','复测后问题仍在，或原评价不足以判断。',pending,false)]:[]),...(solved.length?[makeSolutionSection('已解决','包含原问题已改善、人工通过和缺片补齐。复测判断不改写原评价。',solved,true)]:[])]);
 }
-document.getElementById('jumpOpen').addEventListener('click',()=>document.getElementById('solutionOpen')?.scrollIntoView({behavior:'smooth',block:'start'}));
-document.getElementById('jumpClosed').addEventListener('click',()=>document.getElementById('solutionClosed')?.scrollIntoView({behavior:'smooth',block:'start'}));
 
 function refreshOverview() {
   const saved = loadEvaluations();
