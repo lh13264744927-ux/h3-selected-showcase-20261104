@@ -11,8 +11,10 @@ footer{border-top:1px solid var(--line);margin-top:16px;padding-top:11px}.rates{
 .left-rail{display:grid;align-content:start;min-width:0;gap:10px}.group-rates{padding:0 2px}.group-rates h3 .small{display:block}.review-box{min-width:0}.review-box{background:#132232;border:1px solid #3b5369;border-radius:9px;padding:9px 11px}.review-box label{display:block;font-size:16px;font-weight:700;margin-bottom:5px}.review-box textarea{display:block;width:100%;padding:8px;color:var(--txt);background:#101c29;border:1px solid #4e6a83;border-radius:7px;font:inherit;resize:vertical;min-height:86px}.review-actions{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}.review-actions button{font-size:12px}.review-box textarea::placeholder{color:#a7b8c8}
 .review-box fieldset{margin:7px 0;padding:5px 7px 6px;min-width:0;border:1px solid var(--line);border-radius:8px}.review-box legend{color:var(--sub);padding:0 4px;font-size:13px}.choices{display:flex;gap:5px;flex-wrap:wrap}.review-box .choice{position:relative;margin:0;font-size:13px;font-weight:400;cursor:pointer}.choice input{position:absolute;opacity:0;width:1px;height:1px}.choice span{display:block;border:1px solid var(--line);border-radius:6px;padding:4px 7px}.choice input:checked+span{color:var(--mint);border-color:#6dbbb1;background:#1a4144}.choice input:focus-visible+span{outline:2px solid var(--mint);outline-offset:1px}.review-box label[for=own-note]{font-weight:500;font-size:13px;color:var(--sub)}#save-review{background:#184d45;border-color:#599a92}#review-info{margin-top:5px}
 .relative{margin-top:5px;padding-top:5px;border-top:1px solid var(--line);display:flex;gap:6px;align-items:center;flex-wrap:wrap}.relative .choice span{padding:3px 6px}.relative .missing-prior{color:var(--amber)}
+.category{background:#12202e;border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:10px}.category-nav{display:flex;gap:6px;flex-wrap:wrap}.category-nav button{font-size:14px}.category-nav [aria-pressed=true]{background:#184943;border-color:#6bb6aa;color:#d8fff4}.category-nav b{color:var(--mint);margin-left:4px}.summary-line{margin-top:4px}.summary-sheet{margin-top:9px}.summary-sheet h2{font-size:17px;margin-bottom:3px}.summary-sheet .table-wrap{overflow-x:auto}.summary-sheet table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}.summary-sheet th,.summary-sheet td{padding:4px 8px;border-bottom:1px solid #31465b;white-space:nowrap}.summary-sheet th{color:var(--sub)}.summary-sheet .good{color:var(--green)}.summary-sheet .bad{color:var(--red)}.category .small{overflow-wrap:anywhere}
 </style></head><body><main>
 <header><div><h1>H3 R10 · 逐组自评</h1><p class="small">100 张原图 · 1K / 2K 各 100 条新片 · 上一轮 198 条原片</p></div><nav class="small"><a href="comparison.csv">下载原对照记录</a>　<a href="review.md">历史对比清单</a></nav></header>
+<section class="category" aria-label="按通过情况分类"><nav class="category-nav" aria-label="选择通过分类"><button type="button" data-cat="all" aria-pressed="true">全部</button><button type="button" data-cat="strict" aria-pressed="false">只看严格通过 <b id="strict-rate"></b></button><button type="button" data-cat="fallback" aria-pressed="false">只看兜底通过 <b id="fallback-rate"></b></button></nav><div id="class-summary" aria-live="polite"></div></section>
 <div class="bar"><input id="search" type="search" placeholder="按源图编号或 T 号查找" aria-label="查找源图"><button id="reset" type="button">重置</button></div>
 <nav class="pager" aria-label="逐组翻看"><button class="prev" type="button">← 上一组</button><label class="small" for="jump">跳到</label><select id="jump"></select><button class="next" type="button">下一组 →</button><span id="pos" class="small pos" aria-live="polite"></span></nav>
 <div id="stage"></div><nav class="pager" id="bottom" aria-label="底部翻组"><button class="prev" type="button">← 上一组</button><button class="next" type="button">下一组 →</button></nav>
@@ -21,11 +23,29 @@ const D=[{"slot":"T001_1K","tag":"T001","res":"1K","sourceIndex":1,"old":{"file"
 const byTag=new Map, $=id=>document.getElementById(id), v=el=>el.value.trim(), stage=$('stage');
 const E=s=>String(s??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
 for(const r of D){if(!byTag.has(r.tag))byTag.set(r.tag,[]);byTag.get(r.tag).push(r)}
-let matches=[],active=null;
-function readParams(){const p=new URLSearchParams(location.search);$('search').value=p.get('q')??''}
+const cats={all:'全部',strict:'严格通过',fallback:'兜底通过'};
+let matches=[],active=null,cat='all';
+function readParams(){const p=new URLSearchParams(location.search);$('search').value=p.get('q')??'';const q=p.get('cat');cat=Object.hasOwn(cats,q)?q:'all';}
 function hashTag(){return location.hash.slice(1).toUpperCase()}
-function urlState(mode){const u=new URL(location.href);const q=v($('search'));q?u.searchParams.set('q',q):u.searchParams.delete('q');u.hash=active||'';if(u.href!==location.href)history[mode+'State'](null,'',u);}
-function filtered(){const q=v($('search')).toUpperCase();return [...byTag].filter(([tag,rows])=>!q||(/^\d+$/.test(q)?Number(q)===rows[0].sourceIndex:tag.includes(q)));}
+function urlState(mode){const u=new URL(location.href);const q=v($('search'));q?u.searchParams.set('q',q):u.searchParams.delete('q');cat==='all'?u.searchParams.delete('cat'):u.searchParams.set('cat',cat);u.hash=active||'';if(u.href!==location.href)history[mode+'State'](null,'',u);}
+function passes(grade,classification=cat){return classification==='all'||grade==='S'||classification==='fallback'&&grade==='F';}
+const savedReviews=()=>new Map([...byTag.keys()].map(t=>[t,review(t)]));
+function filtered(saved){const q=v($('search')).toUpperCase();return [...byTag].filter(([tag,rows])=>!q||(/^\d+$/.test(q)?Number(q)===rows[0].sourceIndex:tag.includes(q))).map(([tag,rows])=>[tag,rows.filter(r=>passes(saved.get(tag)[r.res]))]).filter(([,rows])=>rows.length);}
+function stats(scope,classification,saved){
+ const out={total:0,passed:0,reviewed:0,up:0,same:0,down:0,unrated:0,missing:0};
+ for(const r of D){if(scope&&r.res!==scope)continue;out.total++;const a=saved.get(r.tag),g=a[r.res];if(g)out.reviewed++;
+  if(!passes(g,classification))continue;out.passed++;
+  if(!r.old)out.missing++;else out[a[`${r.res}-diff`]||'unrated']++;
+ }return out;
+}
+function rateText(s){if(!s.reviewed)return '待评价';const pct=(100*s.passed/s.total).toFixed(1).replace(/\.0$/,'');return `${s.reviewed<s.total?'≥':''}${pct}%`;}
+function paintSummary(saved){const st=stats(null,'strict',saved),fb=stats(null,'fallback',saved);$('strict-rate').textContent=rateText(st);$('fallback-rate').textContent=rateText(fb);
+ for(const b of document.querySelectorAll('[data-cat]'))b.setAttribute('aria-pressed',String(b.dataset.cat===cat));
+ const line=st.reviewed?`<p class="small summary-line">本浏览器已评 ${st.reviewed} / ${st.total} 条 · 严格 ${st.passed} 条 · 兜底 ${fb.passed} 条（含严格）</p>`:`<p class="small summary-line">此浏览器没有已保存的通过评价。请用填写评价时的浏览器打开。</p>`;
+ if(cat==='all'){$('class-summary').innerHTML=line;return;}
+ const row=(label,s)=>`<tr data-stat="${label}" data-passed="${s.passed}" data-total="${s.total}" data-reviewed="${s.reviewed}" data-up="${s.up}" data-same="${s.same}" data-down="${s.down}" data-unrated="${s.unrated}" data-missing="${s.missing}"><th scope="row">${label}</th><td>${rateText(s)} · ${s.passed}/${s.total}</td><td class="good">${s.up}</td><td>${s.same}</td><td class="bad">${s.down}</td><td>${s.unrated}</td><td>${s.missing}</td></tr>`;
+ $('class-summary').innerHTML=line+`<div class="summary-sheet"><h2>${cats[cat]} · 本轮通过率与相对上轮变化</h2><div class="table-wrap"><table><thead><tr><th scope="col">档位</th><th scope="col">本轮通过率</th><th scope="col">变好</th><th scope="col">相近</th><th scope="col">变差</th><th scope="col">还没评变化</th><th scope="col">旧版缺片</th></tr></thead><tbody>${row('合计',cat==='strict'?st:fb)}${row('1K',stats('1K',cat,saved))}${row('2K',stats('2K',cat,saved))}</tbody></table></div><p class="small summary-line">通过率按整批同档位成片数计算，不随下方搜索变化。变化只统计当前分类里你选的结果；旧版缺片不算好坏。没有上轮同口径通过率，不计算百分点差。</p></div>`;
+}
 function media(it,label,img){return it?`<video controls playsinline muted preload="none" poster="${img}" aria-label="${E(label)}" src="${E(it.url)}"></video>`:`<div class="absent">上一轮缺原片</div>`;}
 function comp(x,img){const o=x.old,n=x.new;return `<section class="comp" data-slot="${x.slot}"><h3>${x.res}${x.reused?' <span class="tag">复用</span>':''}</h3><div class="films"><figure><figcaption>上一轮 · ${o?E(o.dimensions):'缺片'}</figcaption>${media(o,'上一轮 '+x.res,img)}</figure><figure><figcaption>本轮 R10 · ${E(n.dimensions)}</figcaption>${media(n,'本轮 '+x.res,img)}</figure></div><div class="actions">${o?'<button class="sync" type="button">同步从头播</button>':''}<button class="pause" type="button">暂停</button>${o?`<a href="${E(o.url)}">打开旧片</a>`:''}<a href="${E(n.url)}">打开新片</a></div><details><summary>查看实际提示词</summary><p class="small">R10</p><pre>${E(x.newPrompt)}</pre>${x.oldPrompt?`<p class="small">上一轮</p><pre>${E(x.oldPrompt)}</pre>`:''}</details></section>`;}
 const grades={S:'严格通过',F:'仅兜底通过',X:'不通过','':'未评'}, trends={up:'变好',same:'相近',down:'变差','':'未评'};
@@ -53,7 +73,9 @@ function noteEvents(tag){
  form.addEventListener('submit',e=>{e.preventDefault();const cur=read();
   try{localStorage.setItem(reviewPrefix+tag,JSON.stringify(cur));sessionReviews.delete(tag);status.textContent='已保存';}
   catch{sessionReviews.set(tag,cur);status.textContent='无法写入浏览器，仅本页暂存，请导出';}
-  unsaved.delete(tag);ratesFor(cur);
+  unsaved.delete(tag);
+  if(cat!=='all'&&['1K','2K'].some(r=>passes(saved[r])!==passes(cur[r])))refresh(tag);
+  else{ratesFor(cur);paintSummary(savedReviews());}
  });
  $('export-notes').onclick=()=>{
   const notes=[...byTag].map(([id,r])=>{const a=review(id);return {编号:id,源图编号:r[0].sourceIndex,'1K':a['1K']?grades[a['1K']]:'','2K':a['2K']?grades[a['2K']]:'','1K 相对上轮':a['1K-diff']?trends[a['1K-diff']]:'','2K 相对上轮':a['2K-diff']?trends[a['2K-diff']]:'',备注:a.note};}).filter(x=>x['1K']||x['2K']||x['1K 相对上轮']||x['2K 相对上轮']||x.备注.trim());
@@ -64,14 +86,16 @@ function noteEvents(tag){
 addEventListener('beforeunload',e=>{if(unsaved.size||sessionReviews.size){e.preventDefault();e.returnValue='';}});
 function show(i,{historyMode='replace',scroll=false}={}){const pair=matches[i];active=pair?.[0]??null;const rows=pair?.[1];$('pos').textContent=rows?`第 ${i+1} / ${matches.length} 组 · 全集 ${byTag.size} 组`:`0 组符合筛选 · 全集 ${byTag.size} 组`;
 for(const b of document.querySelectorAll('.prev'))b.disabled=!rows||i===0;for(const b of document.querySelectorAll('.next'))b.disabled=!rows||i===matches.length-1;$('bottom').hidden=!rows;$('jump').disabled=!rows;$('jump').value=active??'';
-if(!rows){stage.innerHTML='<div class="empty">没有符合当前筛选的组，试试重置。</div>';urlState(historyMode);return;}
-const tag=active,img=`images/${tag}.jpg`;stage.innerHTML=`<article id="${tag}" aria-labelledby="group-title"><div class="group-title"><h2 id="group-title">${tag} · 源图 ${rows[0].sourceIndex}</h2><span class="small">同图比同档 · 以视频标注的实际尺寸为准</span></div><div class="comparison"><aside class="left-rail" aria-label="本组原图与评价"><figure class="ref"><figcaption>本组原图</figcaption><a href="${img}" target="_blank" rel="noopener"><img src="${img}" alt="${tag} 原图预览"></a></figure>${leftReview(rows)}</aside><div class="records">${rows.map(x=>comp(x,img)).join('')}</div></div></article>`;
+if(!rows){stage.innerHTML='<div class="empty">没有符合当前分类和搜索条件的组。可以切换分类或清空搜索。</div>';urlState(historyMode);return;}
+const tag=active,img=`images/${tag}.jpg`;stage.innerHTML=`<article id="${tag}" aria-labelledby="group-title"><div class="group-title"><h2 id="group-title">${tag} · 源图 ${rows[0].sourceIndex}</h2><span class="small">同图比同档 · 以视频标注的实际尺寸为准</span></div><div class="comparison"><aside class="left-rail" aria-label="本组原图与评价"><figure class="ref"><figcaption>本组原图</figcaption><a href="${img}" target="_blank" rel="noopener"><img src="${img}" alt="${tag} 原图预览"></a></figure>${leftReview(byTag.get(tag))}</aside><div class="records">${rows.map(x=>comp(x,img)).join('')}</div></div></article>`;
 noteEvents(tag);urlState(historyMode);if(scroll)$('group-title').scrollIntoView({block:'start'});}
-function refresh(prefer=active,opts={}){matches=filtered();$('jump').replaceChildren(...matches.map(([tag,r])=>new Option(`${tag} · 源图 ${r[0].sourceIndex}`,tag)));const n=matches.findIndex(([t])=>t===prefer);show(Math.max(n,0),opts);}
+function refresh(prefer=active,opts={}){const saved=savedReviews();paintSummary(saved);matches=filtered(saved);$('jump').replaceChildren(...matches.map(([tag,r])=>new Option(`${tag} · 源图 ${r[0].sourceIndex}`,tag)));const n=matches.findIndex(([t])=>t===prefer);show(Math.max(n,0),opts);}
 const pos=()=>matches.findIndex(([x])=>x===active);
 for(const b of document.querySelectorAll('.prev,.next'))b.onclick=()=>show(pos()+(b.classList.contains('next')?1:-1),{historyMode:'push',scroll:b.closest('#bottom')!==null});
 $('jump').onchange=()=>show(matches.findIndex(([t])=>t===$('jump').value),{historyMode:'push'});
-$('search').oninput=()=>refresh();$('reset').onclick=()=>{$('search').value='';refresh('T001');};
+$('search').oninput=()=>refresh();$('reset').onclick=()=>{$('search').value='';refresh();};
+for(const b of document.querySelectorAll('[data-cat]'))b.onclick=()=>{if(cat!==b.dataset.cat){cat=b.dataset.cat;refresh(active,{historyMode:'push'});}};
+addEventListener('storage',e=>{if(!e.key||e.key.startsWith(reviewPrefix))refresh();});
 addEventListener('popstate',()=>{readParams();refresh(hashTag())});addEventListener('hashchange',()=>{const now=hashTag();if(now!==active){readParams();refresh(now)}});
 stage.onclick=e=>{const b=e.target.closest('button'),c=b?.closest('.comp');if(!c)return;const vs=[...c.querySelectorAll('video')];if(b.matches('.sync'))for(const v of vs){v.currentTime=0;v.play().catch(()=>{});}if(b.matches('.pause'))for(const v of vs)v.pause();};
 readParams();refresh(hashTag());
